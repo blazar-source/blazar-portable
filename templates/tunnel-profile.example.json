@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "profile": "workstation",
+  "state_directory": "C:\\Users\\YOUR_USER\\AppData\\Local\\Blazar\\tunnels\\workstation\\state",
+  "ssh": {
+    "executable": "C:\\Windows\\System32\\OpenSSH\\ssh.exe",
+    "config_file": "C:\\Users\\YOUR_USER\\AppData\\Local\\Blazar\\tunnels\\workstation\\ssh_config",
+    "routes": [{ "name": "direct", "host": "blazar-workstation" }],
+    "route": "auto",
+    "reverse_forwards": [{ "remote_port": 7000, "local_port": 7000 }]
+  },
+  "health": {
+    "mode": "hmac-v1",
+    "agent_directory": "C:\\Users\\YOUR_USER\\AppData\\Local\\Blazar\\agent",
+    "local_agent_port": 7000,
+    "remote_agent_port": 7000,
+    "probe_bind_port": 0
+  },
+  "timing": {
+    "tick_seconds": 1,
+    "worker_timeout_seconds": 20,
+    "guard_stale_seconds": 60,
+    "probe_interval_seconds": 10,
+    "probe_timeout_seconds": 4,
+    "probe_deadline_seconds": 8,
+    "failure_threshold": 3,
+    "startup_grace_seconds": 25,
+    "backoff_initial_seconds": 2,
+    "backoff_max_seconds": 60,
+    "stable_reset_seconds": 120,
+    "attempts_per_minute": 6,
+    "resume_gap_seconds": 20
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "blazar-acceptance": {
+      "type": "http",
+      "url": "https://bridge.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BLAZAR_MCP_TOKEN}"
+      }
+    }
+  }
+}

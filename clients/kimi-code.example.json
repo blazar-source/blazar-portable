@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "blazar": {
+      "transport": "http",
+      "url": "https://example.com/mcp",
+      "bearerTokenEnvVar": "BLAZAR_KIMI_MCP_TOKEN",
+      "enabled": false,
+      "enabledTools": ["bridge_status", "fleet_overview"],
+      "startupTimeoutMs": 10000,
+      "toolTimeoutMs": 60000
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Keep the exact extension payload bytes required by guarded owner-local updates.
+portable/chrome_extension/manifest.json text eol=lf
+portable/chrome_extension/worker.js text eol=lf
+
+# Recovery releases and evidence use stable reviewed bytes on every platform.
+agents/windows/tunnel_*.py text eol=lf
+installers/*tunnel*.py text eol=lf
+installers/*tunnel*.ps1 text eol=lf
+tools/*tunnel*.py text eol=lf
+tools/*tunnel*.ps1 text eol=lf
+tests/test_tunnel_*.py text eol=lf
+docs/TUNNEL*.md text eol=lf
+docs/evidence/TUNNEL*.json text eol=lf
+templates/tunnel-*.json text eol=lf
+
+
+# Stable bytes for the separately owner-enrolled Linux admin component.
+agents/linux/admin_*.py text eol=lf
+bridge/server/admin_signer.py text eol=lf
+installers/install-am02-admin.py text eol=lf
+installers/am02_admin_bridge_patch.py text eol=lf
+tools/build_am02_admin.py text eol=lf
+tests/test_am02_admin.py text eol=lf
+docs/AM02_ADMIN.md text eol=lf
+
+# Shell hooks must remain LF for Git Bash and Linux.
+.githooks/* text eol=lf

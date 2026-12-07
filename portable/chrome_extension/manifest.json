@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "BLAZAR Browser",
+  "version": "0.3.8",
+  "description": "Control your normal Chrome with BLAZAR. Enable once; pause anytime.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApqRWRHC2YioZ6zhL1+tm1cO7dnl5L7VZzZf6Ez+6X1nMCagdDOE63PNXrQQrBABeOiE5gd+nMBCmt88FG2J48h22ddbRt6D0igEU1EiH8dVUPc80fHHrNnw3U4HfnDfTZL979lEqeS7AM/hRdsBgj8Lv4TD3viwq9pTN3nEbyOgBHB4yx6Q/zfJvaKyHiw/DT4S4j/NsI0IoQUXO1gjr/Zr9XTCHzfEqJhd25pjPFav3IhNombpPSJQBhTlSf3Jl4wx1EkV7+WqoMfzDQqD35TZ1wfvB8pJaw7/0+geHWerd2Bzu+fLT36p30hZ4pubfgyhsrQ70d0dT5J1IhQ8BxwIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "incognito": "not_allowed",
+  "optional_permissions": [
+    "downloads"
+  ]
+}

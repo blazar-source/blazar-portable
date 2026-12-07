@@ -1,0 +1,48 @@
+{
+  "format": "BLAZAR setup worksheet, NOT a native client import file",
+  "checked_at": "2026-11-12",
+  "endpoint": "https://example.com/mcp",
+  "credential_policy": "Use a separate revocable credential for each client/instance. Enter it only in that client's credential UI. Do not put it into this file.",
+  "claude": {
+    "navigation": "Customize > Connectors > Add custom connector",
+    "authentication": "OAuth; or No sign-in plus required Authorization request header ONLY when this beta field is available",
+    "authorization_header_format": "Bearer followed by a space and your private MCP credential",
+    "warning": "No sign-in here does NOT mean an unprotected server: required bearer validation must remain enabled. If Request headers is absent, stop and use an OAuth-compatible endpoint."
+  },
+  "openwebui": {
+    "navigation": "Settings > Admin > Integrations > External Tool Servers > Add Connection",
+    "type": "MCP (Streamable HTTP)",
+    "auth": "Bearer",
+    "key": "Enter your private MCP credential in the UI; do not leave the Key field empty",
+    "access": "Scope to the intended individual user or group"
+  },
+  "mistral_work": {
+    "navigation": "Connectors > Add Connector > Custom MCP Connector",
+    "connector_name": "blazar",
+    "auth": "Use the authentication detected for your own protected endpoint",
+    "approval": "Keep write functions on manual approval"
+  },
+  "grok": {
+    "navigation": "grok.com/connectors > New Connector > Custom",
+    "auth": "Complete the authentication flow actually offered; do not assume API settings equal web-chat settings",
+    "status": "Requires account-specific smoke test"
+  },
+  "openwebui_model_profiles": {
+    "deepseek-api": {
+      "navigation": "Settings > Admin > Connections > Manage OpenAI API Connections",
+      "url": "https://api.deepseek.com/v1",
+      "credential": "Personal DeepSeek API key in provider connection UI, NOT the MCP token",
+      "model": "Choose an actually available model from /models; verify native tool calling"
+    },
+    "qwen-ollama": {
+      "navigation": "Settings > Admin > Connections > Manage Ollama API Connections",
+      "url": "Enter the real private Ollama URL reachable from the Open WebUI server",
+      "model": "Choose an installed Qwen tag that supports tool calling; downloading a model is a separate explicit action"
+    },
+    "local-openai-compatible": {
+      "navigation": "Settings > Admin > Connections > Manage OpenAI API Connections",
+      "url": "Enter the private /v1 endpoint of the existing local inference server",
+      "warning": "A GGUF file alone is not a listening inference service. Do not expose the inference port publicly."
+    }
+  }
+}

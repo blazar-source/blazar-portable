@@ -1,0 +1,3 @@
+#!/bin/sh
+# Reject new commits containing literal credentials/PII or personal authorship.
+exec python tools/git_privacy_gate.py --pre-push

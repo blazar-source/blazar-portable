@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLAZAR · Внешние MCP</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/external.js"></script>
+</head>
+<body>
+<main class="content external-content">
+<header><span class="eyebrow">BLAZAR · EXTERNAL MCP</span><a href="/">Назад к настройкам</a></header>
+<h1>Внешние MCP</h1>
+<p class="lead">Подключи нужный сервис один раз. После публикации его инструменты станут доступны подключённым к BLAZAR ИИ-клиентам с правами оператора.</p>
+<div id="external-message" class="notification" role="status">Загружаю подключения…</div>
+<section id="external-setup" class="confirm-box">
+<h2>Добавить сервер</h2>
+<p class="small-meta">Укажи название и тип подключения. Для удалённого OAuth сначала проверь данные сервера. Для локального STDIO укажи уже установленную программу.</p>
+<label class="field">Название (латиницей, например tripo)<input id="ext-alias" placeholder="tripo" maxlength="24" autocomplete="off"></label>
+<label class="field">Тип подключения<select id="ext-transport"><option value="http">Удалённый MCP · HTTP</option><option value="stdio">Локальный MCP · STDIO</option></select></label>
+<div id="ext-local-fields" class="hidden">
+<label class="field">Полный путь к исполняемому файлу<input id="ext-program" autocomplete="off"></label>
+<label class="field">Аргументы (JSON-массив строк, без секретов)<textarea id="ext-argv" rows="3" placeholder='["server.py"]'>[]</textarea></label>
+<label class="field">Рабочая папка<input id="ext-cwd" autocomplete="off"></label>
+<details><summary>Дополнительные параметры</summary>
+<label class="field">Проверяемые файлы кода (полные пути, по одному в строке)<textarea id="ext-review-files" rows="3"></textarea></label>
+<label class="field">Имена переменных окружения для ключей (по одному в строке)<textarea id="ext-env-names" rows="2"></textarea></label>
+</details><p class="small-meta">Программа запускается с правами твоего пользователя, не в песочнице. Ключи и пароли не добавляй в аргументы. Значения переменных вводятся отдельно в системном окне.</p>
+</div>
+<div id="ext-http-fields">
+<label class="field">MCP URL<input id="ext-url" placeholder="https://msapi.tripo3d.ai/mcp" autocomplete="off"></label>
+<label class="field">Авторизация<select id="ext-auth"><option value="oauth">OAuth через браузер</option><option value="none">Без авторизации</option><option value="bearer">Bearer Token</option><option value="api_key">API Key</option></select></label>
+<label id="ext-header-box" class="field hidden">Имя заголовка API Key<input id="ext-header" value="X-API-Key" autocomplete="off"></label>
+<div id="ext-oauth-fields">
+<button id="ext-discover" class="button secondary" type="button">Проверить URL и OAuth</button>
+<p id="ext-offer" class="small-meta">После проверки здесь появится адрес сервера авторизации и запрашиваемые разрешения.</p>
+<details id="ext-details" class="hidden"><summary>Параметры OAuth</summary>
+<label class="field">Issuer<input id="ext-issuer" autocomplete="off"></label>
+<label class="field">Protected resource metadata<input id="ext-prm" autocomplete="off"></label>
+<label class="field">Authorization server metadata<input id="ext-asm" autocomplete="off"></label>
+<label class="field">Scopes (через пробел)<textarea id="ext-scopes" rows="2"></textarea></label>
+<label class="field">Локальный callback-порт<input id="ext-port" type="number" min="1024" max="65535" value="19741"></label>
+</details></div></div>
+<button id="ext-add" class="button primary" type="button">Добавить MCP</button>
+</section>
+<section>
+<h2>Мои подключения</h2>
+<div id="external-list"></div>
+</section>
+<div class="callout">Подключение и публикация — разные шаги. Нажми «Подключить / авторизовать», затем «Обновить и опубликовать инструменты». Если ИИ-клиент использует старый каталог, обнови его инструменты или переподключи BLAZAR. Оплачиваемые операции не запускаются при подключении.</div>
+</main>
+</body></html>

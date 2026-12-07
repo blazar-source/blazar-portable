@@ -1,0 +1,25 @@
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <Networking>Disable</Networking>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+  <PrinterRedirection>Disable</PrinterRedirection>
+  <ClipboardRedirection>Disable</ClipboardRedirection>
+  <ProtectedClient>Enable</ProtectedClient>
+  <MemoryInMB>4096</MemoryInMB>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>E:\BLAZAR-Portable-Sandbox-Test\payload</HostFolder>
+      <SandboxFolder>C:\BlazarPilot\payload</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>E:\BLAZAR-Portable-Sandbox-Test\results</HostFolder>
+      <SandboxFolder>C:\BlazarPilot\results</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\BlazarPilot\payload\smoke_portable_sandbox.ps1</Command>
+  </LogonCommand>
+</Configuration>

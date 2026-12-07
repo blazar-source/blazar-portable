@@ -1,0 +1,3 @@
+#!/bin/sh
+# Portable owner-only privacy gate; fails closed, never echoes matched secrets.
+exec python tools/git_privacy_gate.py --staged

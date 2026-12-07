@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "profile_id": "windows-main",
+  "user": "blazar-win-main",
+  "public_key_file": "/home/OWNER/blazar-windows-tunnel.pub",
+  "remote_ports": [2222, 7000],
+  "probe_remote_port": 7000,
+  "keepalive_interval_s": 20,
+  "keepalive_count": 3,
+  "sshd_config": "/etc/ssh/sshd_config",
+  "fragment_dir": "/etc/ssh/sshd_config.d",
+  "managed_dir": "/etc/blazar-tunnel",
+  "sshd_binary": "/usr/sbin/sshd",
+  "ssh_service": "ssh.service",
+  "audit_users": ["root", "nobody", "tunneld"]
+}

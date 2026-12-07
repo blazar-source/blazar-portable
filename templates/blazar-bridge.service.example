@@ -1,0 +1,17 @@
+# Optional USER unit, not auto-installed. Replace /home/USER/blazar-instance.
+# Run only after manual launch and authentication tests succeed.
+[Unit]
+Description=BLAZAR MCP Bridge (user instance)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/USER/blazar-instance
+ExecStart=/home/USER/blazar-instance/launch.sh
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

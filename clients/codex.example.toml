@@ -1,0 +1,12 @@
+# Reference only. Merge this section deliberately; never replace your whole config.
+# Source checked 2026-11-12: https://learn.chatgpt.com/docs/extend/mcp?surface=cli
+# Replace example.com with your own verified HTTPS endpoint. Set the secret
+# privately in the launching process environment, not in this tracked file.
+# Check support in your installed Codex version before enabling.
+[mcp_servers.blazar]
+url = "https://example.com/mcp"
+bearer_token_env_var = "BLAZAR_MCP_TOKEN"
+enabled = false
+enabled_tools = ["bridge_status", "fleet_overview"]
+startup_timeout_sec = 10
+tool_timeout_sec = 60

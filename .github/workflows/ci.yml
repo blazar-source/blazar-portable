@@ -1,0 +1,26 @@
+name: portable-source-regression
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  source-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-portable.txt
+      - run: python -B -m unittest discover -s tests -p 'test_portable_*.py' -v
+      - run: python -B -m unittest discover -s tests -p 'test_setup.py' -v
+      - run: python -B -m unittest discover -s tests -p 'test_tunnel_*.py' -v
+      - run: python -B tools/check_portable_docs.py
+# Public source CI does not build/upload third-party binary distributions.

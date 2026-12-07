@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-12",
+  "locale": "ru-RU",
+  "sample_endpoint": "https://example.com/mcp",
+  "meaning": "documented means supported by vendor documentation, not an accepted BLAZAR end-to-end connection",
+  "clients": [
+    {
+      "id": "chatgpt",
+      "label": "ChatGPT",
+      "transport": [
+        "streamable-http",
+        "sse",
+        "secure-mcp-tunnel"
+      ],
+      "auth": [
+        "oauth",
+        "secure-mcp-tunnel"
+      ],
+      "documented": true,
+      "live_verified": true,
+      "verification_scope": "Existing owner installation only; not this portable bundle or a fresh account",
+      "status": "existing-baseline",
+      "notes": "Сохранить действующий Tunnel. Для отдельного public URL нужен поддержанный OAuth; Bearer-only URL не заявлен совместимым. Нельзя выбирать No authentication для удалённого управления компьютером.",
+      "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/custom-mcp-server"
+      ]
+    },
+    {
+      "id": "claude",
+      "label": "Claude — удалённый коннектор",
+      "transport": [
+        "streamable-http",
+        "sse"
+      ],
+      "auth": [
+        "oauth",
+        "request-headers-beta"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "Documentation review only",
+      "status": "conditional",
+      "notes": "Публичный HTTPS. Bearer через Request headers доступен лишь части организаций; если поля нет, нужен OAuth. Доступность проверяется в аккаунте, защита не отключается.",
+      "url": "https://claude.com/docs/connectors/custom/add-unlisted",
+      "sources": [
+        "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+        "https://claude.com/docs/connectors/custom/add-unlisted",
+        "https://claude.com/docs/connectors/building"
+      ]
+    },
+    {
+      "id": "claude_code",
+      "label": "Claude Code — HTTP MCP",
+      "transport": [
+        "streamable-http"
+      ],
+      "auth": [
+        "bearer-env",
+        "oauth"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "Official documentation checked; actual client/account test NOT RUN",
+      "status": "candidate",
+      "notes": "Отдельная .mcp.json тестового проекта и BLAZAR_MCP_TOKEN. Не равно Claude web Request headers beta; пример не включается автоматически.",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "sources": [
+        "https://code.claude.com/docs/en/mcp"
+      ]
+    },
+    {
+      "id": "openwebui",
+      "label": "Open WebUI — DeepSeek / локальный Qwen",
+      "transport": [
+        "streamable-http"
+      ],
+      "auth": [
+        "bearer",
+        "oauth-2.1",
+        "oauth-2.1-static"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "Documentation review only",
+      "status": "candidate",
+      "notes": "MCP добавляет администратор. Подключение модели и подключение BLAZAR — разные настройки. Нужна модель с рабочим tool calling; доступный список инструментов ещё не доказывает выполнение задач.",
+      "url": "https://docs.openwebui.com/features/extensibility/mcp/",
+      "sources": [
+        "https://docs.openwebui.com/features/extensibility/mcp/",
+        "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-openai-compatible/",
+        "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/"
+      ],
+      "profiles": [
+        "deepseek-api",
+        "qwen-ollama",
+        "local-openai-compatible"
+      ]
+    },
+    {
+      "id": "codex",
+      "label": "Codex CLI / IDE — MCP-клиент",
+      "transport": [
+        "stdio",
+        "streamable-http"
+      ],
+      "auth": [
+        "bearer-env",
+        "static-headers",
+        "oauth"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "Documentation review only; not the separate BLAZAR Codex-job workflow",
+      "status": "candidate",
+      "notes": "Шаблон отключён по умолчанию; credential берётся из env. Начальный allowlist содержит только bridge_status и fleet_overview. Запуск Codex-задач самим BLAZAR — другой сценарий, не доказательство этого соединения.",
+      "url": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+      "sources": [
+        "https://learn.chatgpt.com/docs/extend/mcp?surface=cli"
+      ]
+    },
+    {
+      "id": "kimi_code",
+      "label": "Kimi Code CLI — Node.js MCP-клиент",
+      "transport": [
+        "stdio",
+        "streamable-http",
+        "sse"
+      ],
+      "auth": [
+        "bearer-env",
+        "static-headers",
+        "oauth"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "Native Kimi Code CLI2.5.3 against exact RC2 loopback: initialize/tools-list, disabled configuration, invalid/missing/revoked credentials PASS. Production endpoint, model tool call, role-denied tool call and user image NOT RUN.",
+      "status": "staging-discovery-verified",
+      "notes": "Официальный Node.js CLI2.5.3 реально проверен на отдельном RC2 loopback без Agent и личных ключей. Полная пользовательская интеграция не принята. Шаблон отключён; отдельная BLAZAR_KIMI_MCP_TOKEN и два диагностических инструмента. OAuth к модели и Bearer к BLAZAR независимы.",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code-cli/customization/mcp.html",
+      "sources": [
+        "https://www.kimi.com/code/docs/en/kimi-code-cli/customization/mcp.html",
+        "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html",
+        "https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command.html"
+      ]
+    },
+    {
+      "id": "kimi_work",
+      "label": "Kimi Work — личный plugin в desktop",
+      "transport": [
+        "plugin-defined-mcp-to-verify"
+      ],
+      "auth": [
+        "plugin-auth-to-verify"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "Official desktop Plugin Builder workflow only; installed app, account-specific auth, BLAZAR connection and regional eligibility NOT RUN",
+      "status": "conditional",
+      "notes": "Последнее desktop приложение: Plugin Builder → создать/импортировать → Plugins/Personal → установить. Документирован MCP URL в plugin, но фактические auth-поля для BLAZAR нужно проверить в аккаунте. Не снимать Bearer и не переносить общий токен ChatGPT.",
+      "url": "https://www.kimi.com/en/help/plugins-and-skills/create",
+      "sources": [
+        "https://www.kimi.com/en/help/plugins-and-skills/create",
+        "https://www.kimi.com/en/help/kimi-work/plugin-center",
+        "https://www.kimi.com/en/help/plugins-and-skills/overview"
+      ]
+    },
+    {
+      "id": "kimi_web",
+      "label": "Kimi web — доступность личного MCP требует проверки",
+      "transport": [
+        "remote-mcp-to-verify"
+      ],
+      "auth": [
+        "account-specific-to-verify"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "MCP plugin support documented; arbitrary personal MCP URL and account/region-specific authorization NOT established",
+      "status": "conditional",
+      "notes": "Документация подтверждает MCP/Skills в web plugins и различия каталога по регионам, поверхности и аккаунтам. Это не доказывает поле произвольного личного URL в веб-чате пользователя. Kimi Code local web и Kimi Work desktop — другие поверхности.",
+      "url": "https://www.kimi.com/en/help/plugins-and-skills/overview",
+      "sources": [
+        "https://www.kimi.com/en/help/plugins-and-skills/overview",
+        "https://www.kimi.com/en/help/plugins-and-skills/create"
+      ]
+    },
+    {
+      "id": "mistral_vibe",
+      "label": "Mistral Vibe Code CLI",
+      "transport": [
+        "stdio",
+        "http",
+        "streamable-http"
+      ],
+      "auth": [
+        "static-headers",
+        "bearer-env",
+        "oauth"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "Documentation review only",
+      "status": "candidate",
+      "notes": "CLI, не веб-чат Work. Включённый в bundle TOML использует имя env, а не секрет. Запрет MCP администратором не обходится.",
+      "url": "https://docs.mistral.ai/vibe/code/cli/mcp-servers",
+      "sources": [
+        "https://docs.mistral.ai/vibe/code/cli/mcp-servers",
+        "https://docs.mistral.ai/vibe/code/cli/configuration-reference"
+      ]
+    },
+    {
+      "id": "mistral_work",
+      "label": "Mistral Vibe Work",
+      "transport": [
+        "streamable-http"
+      ],
+      "auth": [
+        "bearer",
+        "basic",
+        "oauth-2.1-dcr"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "Documentation review only",
+      "status": "candidate",
+      "notes": "Коннектор добавляет администратор, изменения — с ручным подтверждением. Resources и dynamic discovery не заявлены; обновление списка tools проверяется отдельно.",
+      "url": "https://docs.mistral.ai/vibe/work/connectors/mcp-connectors",
+      "sources": [
+        "https://docs.mistral.ai/vibe/work/connectors/mcp-connectors"
+      ]
+    },
+    {
+      "id": "grok",
+      "label": "Grok — Custom connector",
+      "transport": [
+        "streamable-http",
+        "sse"
+      ],
+      "auth": [
+        "oauth-or-api-key-flow-to-verify"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "Documentation review only; actual auth fields need account inspection",
+      "status": "conditional",
+      "notes": "Custom MCP документирован, нужен публичный endpoint. Конкретный способ выдачи отдельного доступа BLAZAR проверяется в UI; API Grok не подменяет проверку веб-чата.",
+      "url": "https://docs.x.ai/grok/connectors",
+      "sources": [
+        "https://docs.x.ai/grok/connectors",
+        "https://docs.x.ai/grok/connectors/custom-mcp-tunneling"
+      ]
+    },
+    {
+      "id": "gemini",
+      "label": "Gemini Apps — ограниченный кандидат",
+      "transport": [
+        "remote-mcp-to-verify"
+      ],
+      "auth": [
+        "oauth-2.1"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "Documentation review only; eligibility not established",
+      "status": "restricted-candidate",
+      "notes": "Официальная страница на дату проверки: США, 18+, личный Google Account, английский, Keep Activity включён. Не обещаем доступность и не обходим региональные ограничения.",
+      "url": "https://support.google.com/gemini/answer/17209137?hl=en-SY",
+      "sources": [
+        "https://support.google.com/gemini/answer/17209137?hl=en-SY",
+        "https://developers.google.com/connected-apps"
+      ]
+    },
+    {
+      "id": "copilot_studio",
+      "label": "Microsoft Copilot Studio",
+      "transport": [
+        "streamable-http"
+      ],
+      "auth": [
+        "api-key-header",
+        "oauth-2.0"
+      ],
+      "documented": true,
+      "live_verified": false,
+      "verification_scope": "Documentation review only; tenant approval not requested",
+      "status": "enterprise-candidate",
+      "notes": "Корпоративный сценарий с агентом Copilot Studio и политиками Power Platform. Не равно произвольному MCP в личном Copilot. SSE не поддерживается.",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent"
+      ]
+    }
+  ]
+}

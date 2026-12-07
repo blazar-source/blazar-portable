@@ -1,0 +1,35 @@
+# Template only: merge this stanza deliberately; do not overwrite existing config.
+# Replace the example endpoint. Keep disabled until the smoke test succeeds.
+# Set BLAZAR_MCP_TOKEN privately in the process environment, never in this file.
+# Vendor syntax checked 2026-11-12:
+# https://docs.mistral.ai/vibe/code/cli/configuration-reference
+
+[[mcp_servers]]
+name = "blazar"
+transport = "streamable-http"
+url = "https://example.com/mcp"
+disabled = true
+startup_timeout_sec = 10
+tool_timeout_sec = 60
+
+[mcp_servers.auth]
+type = "static"
+api_key_env = "BLAZAR_MCP_TOKEN"
+api_key_header = "Authorization"
+api_key_format = "Bearer {token}"
+
+# These exact names use the configured server prefix.
+[tools.blazar_bridge_status]
+permission = "ask"
+
+[tools.blazar_fleet_overview]
+permission = "ask"
+
+[tools.blazar_terminal_exec]
+permission = "ask"
+
+[tools.blazar_dev_apply]
+permission = "ask"
+
+[tools.blazar_job_start]
+permission = "ask"

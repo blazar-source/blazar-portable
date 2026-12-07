@@ -1,0 +1,3 @@
+# Tested SDK line; do not silently mix SDK v2 APIs into this bundle.
+mcp==1.30.0
+uvicorn==0.52.1

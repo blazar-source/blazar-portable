@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>BLAZAR — настройка</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">B</span><span>BLAZAR<small>Твои устройства. Твой ИИ.</small></span></div>
+      <div class="side-heading">ТВОИ НАСТРОЙКИ</div>
+      <nav id="steps" aria-label="Шаги настройки">
+        <button type="button" class="step current" data-step="0" aria-current="step"><span>01</span><span>Твой комплект<small>Имя и устройства</small></span></button>
+        <button type="button" class="step" data-step="1"><span>02</span><span>Где будет сервер<small>VPS, дома или в сети</small></span></button>
+        <button type="button" class="step" data-step="2"><span>03</span><span>Доступ и инструменты<small>Папки, Chrome и Codex</small></span></button>
+        <button type="button" class="step" data-step="3"><span>04</span><span>Выбери ИИ<small>Один Bridge, разные чаты</small></span></button>
+        <button type="button" class="step" data-step="4"><span>05</span><span>Проверка<small>Что готово, что осталось</small></span></button>
+        <button type="button" class="step" data-step="5"><span>06</span><span>Сохранить и установить<small>Твой пошаговый маршрут</small></span></button>
+      </nav>
+      <div class="local-note"><span class="local-dot" aria-hidden="true"></span><strong>Только на этом компьютере</strong><p>Без отправки паролей и ключей. Мастер не открывает порты и не перезапускает службы.</p></div>
+    </aside>
+    <main>
+      <header class="topbar"><span class="pill">МАСТЕР НАСТРОЙКИ</span><span id="save-state" aria-live="polite">Загрузка…</span></header>
+      <div id="error" class="notice error hidden" role="alert"></div>
+      <div id="info" class="notice info hidden" role="status"></div>
+      <div id="loading" class="loading">Открываю настройки…</div>
+      <div id="content" class="hidden">
+        <div class="readiness-strip" aria-label="Состояние настройки">
+          <div><span>План настроек</span><strong id="plan-status">Не сохранён</strong></div>
+          <div><span>Локальная установка</span><strong id="install-state">Ожидает подтверждения</strong></div>
+          <div><span>Проверка в ИИ</span><strong>Ещё не выполнена</strong></div>
+        </div>
+        <section class="panel" data-panel="0" aria-labelledby="title-0">
+          <div class="eyebrow">НАЧНЁМ С ПРОСТОГО</div><h1 id="title-0" tabindex="-1">Собери свой BLAZAR.</h1>
+          <p class="lead">Управляй своими компьютерами через привычный ИИ-чат. Выбери режим работы, папки и инструменты в одном окне. Применение настроек ты подтвердишь отдельно.</p>
+          <label class="field" for="instance-name"><span>Как назовём эту установку?</span><input id="instance-name" maxlength="80" autocomplete="off" placeholder="Например: Моя мастерская"><small>Это имя увидишь только ты. У друга или жены будет своя установка.</small></label>
+          <h2>Что входит в комплект</h2>
+          <div class="two-cols">
+            <div class="device-card"><div class="device-symbol" aria-hidden="true">▦</div><strong>Компьютер Windows</strong><p>Агент выполняет разрешённые команды и даёт доступ к выбранным папкам.</p><span class="tag">Базовый сценарий</span></div>
+            <div class="device-card"><div class="device-symbol" aria-hidden="true">◇</div><strong>Сервер Linux</strong><p>Bridge соединяет ИИ и твои устройства. Может работать на VPS или дома.</p><span class="tag">Нужен для Bridge</span></div>
+          </div>
+          <label class="check-row"><input id="linux-agent" type="checkbox"><span><strong>Планирую подключить Linux-устройство</strong><small>Linux Agent устанавливается отдельно на выбранном Linux-компьютере. Этот выбор не включает существующие устройства и не настраивает удалённое сопряжение.</small></span></label>
+          <div class="note">Мастер сохранит настройки и сможет установить новый экземпляр на этом компьютере. На последнем шаге ты увидишь точную папку и изменения, затем отдельно подтвердишь установку.</div>
+        </section>
+        <section class="panel hidden" data-panel="1" aria-labelledby="title-1">
+          <div class="eyebrow">ПОСТОЯННОЕ МЕСТО ДЛЯ BRIDGE</div><h1 id="title-1" tabindex="-1">Где будет сервер?</h1>
+          <p class="lead">Сервер — небольшая программа на Linux, которая передаёт команды твоим устройствам. Выбери подходящий вариант.</p>
+          <div class="choice-stack">
+            <label class="choice"><input name="mode" type="radio" value="vps"><span><strong>Linux VPS <em>Проще для облачных чатов</em></strong><small>Арендованный сервер с постоянным доступом. Нужны свой сервер и HTTPS-адрес.</small></span></label>
+            <label class="choice"><input name="mode" type="radio" value="home"><span><strong>Свой Linux-компьютер дома</strong><small>Он должен быть включён. Для внешних ИИ понадобится доступный извне HTTPS, не просто фиксированный IP.</small></span></label>
+            <label class="choice"><input name="mode" type="radio" value="lan"><span><strong>Только локальная сеть</strong><small>Для совместимого локального клиента. Облачный ChatGPT или Claude не увидит домашнюю сеть напрямую.</small></span></label>
+          </div>
+          <label class="field" for="public-url"><span>HTTPS-адрес MCP <span class="optional">можно добавить позже</span></span><input id="public-url" type="url" autocomplete="off" spellcheck="false" placeholder="https://bridge.example.com/mcp"><small>Без токенов, пароля, параметров после ? и части после #. Мастер не покупает сервер и не регистрирует домен.</small></label>
+          <div id="network-advice" class="note"></div>
+          <details><summary>Что такое HTTPS, домен и публичный IP?</summary><p>IP — адрес компьютера в сети. Домен — удобное имя. HTTPS защищает соединение и проверяет сертификат сервера. Для облачного чата нужны достижимый адрес и поддерживаемая авторизация; одного статического IP недостаточно. Если у тебя нет входящего доступа, потребуются разрешённый туннель или VPS — не открывай внутренний порт агента наружу.</p></details>
+        </section>
+        <section class="panel hidden" data-panel="2" aria-labelledby="title-2">
+          <div class="eyebrow">ТЫ УПРАВЛЯЕШЬ ВОЗМОЖНОСТЯМИ</div><h1 id="title-2" tabindex="-1">Как ИИ будет работать?</h1>
+          <p class="lead">Полноценная работа — это запись, команды и инструменты в выбранных папках. Просмотр оставь для наблюдения. Параметры сохранятся в твоём плане.</p>
+          <fieldset class="settings-group"><legend>Режим своего рабочего клиента</legend>
+            <div class="two-cols">
+              <label class="choice"><input id="role-operator" name="access-role" type="radio" value="operator"><span><strong>Работа с изменениями</strong><small>Создание и редактирование файлов, команды и задачи. Для твоего доверенного ИИ-клиента.</small></span></label>
+              <label class="choice"><input id="role-viewer" name="access-role" type="radio" value="viewer"><span><strong>Просмотр</strong><small>Только ограниченная диагностика. Без произвольного чтения файлов, записи, терминала и управления окнами.</small></span></label>
+            </div>
+            <p class="setting-help" id="access-advice">Роль будет передана в явную команду выдачи доступа. Существующие ключи не меняются.</p>
+          </fieldset>
+          <fieldset class="settings-group"><legend>К каким файлам дать доступ?</legend>
+            <div class="two-cols">
+              <label class="choice"><input id="scope-folders" name="file-scope" type="radio" value="folders"><span><strong>Выбранные папки</strong><small>Отдельные проекты и документы. Режим по умолчанию; старые настройки остаются такими же.</small></span></label>
+              <label class="choice"><input id="scope-drives" name="file-scope" type="radio" value="drives"><span><strong>Диски целиком</strong><small>Явно указанные локальные физические Basic NTFS-диски. Обычные файлы, программы, ComfyUI и настройки приложений — по правам твоего пользователя.</small></span></label>
+            </div>
+          </fieldset>
+          <label class="field" for="roots"><span id="roots-label">Полные пути к папкам, по одному в строке</span><textarea id="roots" rows="5" spellcheck="false" placeholder="C:\Projects\MyApp&#10;C:\Projects\Documents"></textarea><small id="roots-help">Наличие папок и права проверит агент на нужном компьютере.</small></label>
+          <div id="scope-advice" class="note" role="status"></div>
+          <p class="setting-help">Выбор области не выдаёт административных прав и не отменяет запреты на секретные файлы. Режим просмотра клиента остаётся просмотром даже при выбранных дисках. Runtime устанавливается в отдельную папку, никогда не в корень диска.</p>
+          <details id="linux-settings"><summary>Папки и порт Linux Agent</summary>
+            <p>Это отдельная файловая область Linux. Папки Windows и выбранные диски выше остаются настройками Windows Agent.</p>
+            <label class="field" for="linux-roots"><span>Полные пути Linux, по одному в строке</span><textarea id="linux-roots" rows="3" spellcheck="false" placeholder="/home/user/projects&#10;/srv/work"></textarea><small>Только существующие папки проектов без ссылок. Установщик проверит права и не разрешит весь профиль, систему или каталог самого Agent.</small></label>
+            <label class="field" for="linux-port"><span>Локальный порт Linux Agent</span><input id="linux-port" type="number" min="1024" max="65535"><small>По умолчанию 7100. Agent слушает 127.0.0.1; внешний доступ подключается через отдельный защищённый канал.</small></label>
+          </details>
+          <fieldset class="settings-group"><legend>Google Chrome</legend>
+            <label class="check-row"><input id="chrome-enabled" type="checkbox"><span><strong>Разрешить управление обычным Google Chrome</strong><small>Окна, вкладки, клики, ввод, прокрутка и перетаскивание. Не читает сохранённые пароли, карты или cookies.</small></span></label>
+            <label class="field" for="chrome-path"><span>Полный путь к chrome.exe</span><input id="chrome-path" autocomplete="off" spellcheck="false" placeholder="C:\Program Files\Google\Chrome\Application\chrome.exe"><small>Укажи установленный Chrome. Подлинность Google LLC и наличие файла проверит Windows-установщик до включения.</small></label>
+            <p class="setting-help" id="chrome-advice">В новой установке Chrome выключен до твоего выбора. Проверка пути в форме ещё не включает браузер.</p>
+          </fieldset>
+          <fieldset class="settings-group"><legend>Задачи Codex</legend>
+            <label class="check-row"><input id="codex-write" type="checkbox"><span><strong>Разрешить Codex изменять файлы задачи</strong><small>Только в отдельной Git-worktree. В исходный проект результат переносится после просмотра diff, тестов и отдельного подтверждения.</small></span></label>
+            <div class="choice-stack">
+              <label class="choice"><input id="sandbox-user" name="windows-sandbox" type="radio" value="unelevated"><span><strong>Обычный пользователь Windows</strong><small>Штатная песочница с ограниченной записью. Не требует административной установки; сетевые ограничения здесь слабее, чем у elevated-режима.</small></span></label>
+              <label class="choice unavailable"><input id="sandbox-admin" name="windows-sandbox" type="radio" value="elevated" disabled><span><strong>Подготовленная администратором песочница <em>Отдельный шаг владельца</em></strong><small>Не запускается мастером. Если такой режим уже указан в импортированном плане, запуск останется заблокирован до отдельной подготовки.</small></span></label>
+            </div>
+            <p class="setting-help" id="codex-advice">Команды подготовки и запуска будут сформированы из этих переключателей на последнем шаге.</p>
+          </fieldset>
+          <details><summary>Дополнительные настройки портов</summary><label class="field" for="agent-url"><span>Внутренний адрес агента</span><input id="agent-url" autocomplete="off" spellcheck="false"><small>Только 127.0.0.1. На сервере это может быть конец защищённого обратного туннеля.</small></label><label class="field" for="bridge-port"><span>Внутренний порт Bridge</span><input id="bridge-port" type="number" min="1024" max="65535"><small>Публичный HTTPS остаётся на порту 443. Эти внутренние порты не публикуются.</small></label></details>
+        </section>
+        <section class="panel hidden" data-panel="3" aria-labelledby="title-3">
+          <div class="eyebrow">ЗНАКОМЫЙ ЧАТ — ОБЩИЙ МОСТ</div><h1 id="title-3" tabindex="-1">С каким ИИ работаем?</h1>
+          <p class="lead">Можно выбрать несколько клиентов. Их аккаунты, тарифы и вход остаются у провайдеров. Мы не спрашиваем пароли и не переключаем твою подписку.</p>
+          <div class="client-grid">
+            <label class="client"><input type="checkbox" name="client" value="chatgpt"><span><strong>ChatGPT</strong><small>Работает в исходном контуре BLAZAR. Новую установку нужно проверить отдельно.</small><span class="tag">Есть практический опыт</span></span></label>
+            <label class="client"><input type="checkbox" name="client" value="claude"><span><strong>Claude</strong><small>Удалённый MCP. Bearer-заголовки доступны не всем: без них нужен совместимый OAuth.</small><span class="tag neutral">Документировано · E2E впереди</span></span></label>
+            <label class="client"><input type="checkbox" name="client" value="openwebui"><span><strong>Open WebUI</strong><small>Единый интерфейс для API-моделей и локальных моделей, включая DeepSeek и Qwen.</small><span class="tag neutral">Документировано · E2E впереди</span></span></label>
+            <label class="client"><input type="checkbox" name="client" value="codex"><span><strong>Codex CLI</strong><small>Задачи разработки в отдельном рабочем дереве, просмотр изменений и явное принятие.</small><span class="tag neutral">Вход — через сам Codex</span></span></label>
+            <label class="client"><input type="checkbox" name="client" value="mistral_vibe"><span><strong>Mistral Vibe</strong><small>Клиент для программирования. Нужны его собственная настройка и проверка прав.</small><span class="tag neutral">Документировано · E2E впереди</span></span></label>
+          </div>
+          <div class="note">Полные ограничения и другие кандидаты — в <strong>docs/CLIENTS.md</strong> дистрибутива. Отметка клиента здесь означает выбор инструкции, а не уже выполненное подключение. Пароли вводятся только в официальных окнах.</div>
+        </section>
+        <section class="panel hidden" data-panel="4" aria-labelledby="title-4">
+          <div class="eyebrow">НИКАКОЙ МАГИИ ЗА КУЛИСАМИ</div><h1 id="title-4" tabindex="-1">Проверим, что подготовлено.</h1>
+          <p class="lead">Сначала проверим настройки. По твоему выбору — ещё сеть и сертификат сервера. Службы, файлы проектов и права доступа не меняются.</p>
+          <label class="check-row"><input id="probe" type="checkbox"><span><strong>Проверить указанный HTTPS-адрес</strong><small>Один запрос к твоему адресу, без паролей и переходов по перенаправлениям. Проверка не подтверждает авторизацию в MCP.</small></span></label>
+          <button class="button primary" id="check" type="button">Проверить настройки</button>
+          <div id="check-results" class="check-results" aria-live="polite"><div class="empty-state">Проверка ещё не запускалась. Здесь появятся её реальные результаты.</div></div>
+        </section>
+        <section class="panel hidden" data-panel="5" aria-labelledby="title-5">
+          <div class="eyebrow">ТВОЙ СЛЕДУЮЩИЙ ШАГ</div><h1 id="title-5" tabindex="-1">План собран. Теперь установка.</h1>
+          <p class="lead">Сохрани настройки, выбери новую папку и проверь установку. После подтверждения мастер создаст экземпляр на этом компьютере и покажет результат.</p>
+          <div id="summary" class="summary-grid"></div>
+          <div class="save-box"><div><h2>Сохранить план на этом компьютере</h2><p>При следующем запуске мастер откроет его. Сохранение не применяет настройки к работающему серверу.</p></div><button id="save" class="button primary" type="button">Сохранить настройки</button></div>
+          <section class="install-box" aria-labelledby="install-title">
+            <div class="eyebrow">УСТАНОВКА НА ЭТОМ КОМПЬЮТЕРЕ</div>
+            <h2 id="install-title">Создать новый экземпляр</h2>
+            <p class="setting-help">Выбери свободную папку. Мастер проверит состав и создаст отдельный экземпляр. Linux Agent использует стандартную библиотеку Python; Bridge и Windows Agent устанавливают свои зависимости. Подключение устройств и проверка в ИИ выполняются после установки.</p>
+            <label class="field" for="install-component"><span>Компонент</span><select id="install-component" data-install-control><option value="server">Bridge — на Linux</option><option value="agent">Windows Agent — на Windows</option><option value="linux-agent">Linux Agent — на Linux</option></select><small id="install-platform">Определяем операционную систему…</small></label>
+            <label class="field" for="install-target"><span>Новая папка установки</span><input id="install-target" data-install-control autocomplete="off" spellcheck="false"><small>Полный локальный путь. Родительская папка должна существовать; существующий экземпляр не перезаписывается.</small></label>
+            <button id="install-preflight" class="button secondary" type="button">Проверить установку</button>
+            <p id="install-save-hint" class="setting-help">Сначала сохрани настройки выше.</p>
+            <div id="install-preview" class="hidden">
+              <h3>Проверь перед применением</h3>
+              <dl id="install-facts" class="install-facts"></dl>
+              <ul id="install-changes" class="install-changes"></ul>
+              <p id="install-dependencies" class="setting-help"></p>
+              <p class="setting-help">Проверка действует 10 минут. Перед применением пакет, настройки и каталог проверяются повторно.</p>
+              <label class="check-row"><input id="install-confirm" data-install-control type="checkbox"><span><strong>Подтверждаю создание этого экземпляра в указанной папке</strong><small>Настройки и разрешения будут записаны только в новый экземпляр. Службы и защищённый канал подключаются отдельным шагом.</small></span></label>
+              <button id="install-apply" class="button primary" type="button" disabled>Установить в новую папку</button>
+            </div>
+            <div id="install-progress" class="install-progress hidden" aria-live="polite"></div>
+            <div class="install-actions">
+              <button id="install-refresh" class="button secondary hidden" type="button">Обновить результат</button>
+              <button id="install-inspect" class="button secondary hidden" type="button">Проверить созданные файлы</button>
+            </div>
+          </section>
+          <div class="command-box">
+            <h2>Команды для выбранного режима</h2>
+            <p class="setting-help">После установки используй эти команды для выдачи доступа и задач Codex. Подставь свои пути, подготовь файл задания и проверь команду. Эти команды не выполняются кнопкой установки.</p>
+            <textarea id="command-preview" readonly rows="10" spellcheck="false" aria-label="Сформированные команды"></textarea>
+            <button id="copy-commands" class="button secondary" type="button">Скопировать команды</button>
+          </div>
+          <div class="downloads">
+            <button type="button" class="download" data-export="config"><strong>Настройки для установщика <span aria-hidden="true">↓</span></strong><small>setup-config.json · содержит твои адрес и папки, но не секреты</small></button>
+            <button type="button" class="download" data-export="linux-config"><strong>Настройки Linux Agent <span aria-hidden="true">↓</span></strong><small>linux-agent-config.json · отдельные папки и локальный порт для установки через терминал</small></button>
+            <button type="button" class="download" data-export="instructions"><strong>Инструкция по шагам <span aria-hidden="true">↓</span></strong><small>Что сделать на сервере, компьютере и в выбранном ИИ</small></button>
+            <button type="button" class="download" data-export="report"><strong>Отчёт для помощи <span aria-hidden="true">↓</span></strong><small>Без имён, адресов, путей, ключей и паролей</small></button>
+          </div>
+          <div class="note warm"><strong>Права администратора понадобились?</strong> На этом шаге можно остановиться. Применишь изменения дома или через RDP/SSH. Мастер не обходит запросы прав и не устанавливает привилегированный фоновой сервис.</div>
+        </section>
+        <footer class="actions"><button id="back" class="button secondary" type="button">Назад</button><span id="step-count"></span><button id="next" class="button primary" type="button">Дальше</button></footer>
+      </div>
+      <footer class="fineprint">BLAZAR Bundle · мастер настройки · версия <span id="version">0.1.0-rc4</span><span>Свой экземпляр. Свои права. Понятные изменения.</span></footer>
+    </main>
+  </div>
+</body>
+</html>

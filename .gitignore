@@ -1,0 +1,52 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-pack/
+.venv-portable/
+.venv-portable.stage-*/
+.venv-portable.backup-*/
+.blazar-portable-install.lock
+venv/
+node_modules/
+.pytest_cache/
+.coverage
+*.log
+*.zip
+build/
+dist/
+*.spec
+*.key
+*.pem
+.env
+**/secrets/
+**/data/
+**/captures/
+**/jobs/
+**/settings.json
+**/agent_config.json
+**/clients.json
+!portable/clients.json
+**/browser-workspaces/
+**/browser-upload-grants/
+
+# Portable local browser runtime (contains private session state)
+**/*.browser/
+**/.portable-browser-*/
+
+# Verified third-party build inputs; never commit binary payload or temporary stages.
+/portable/browser_payload/
+/portable/blazar-deps-*/
+
+# Private Portable execution receipts
+**/*.terminal-jobs/
+**/.terminal-jobs-new-*/
+
+**/*.blender-jobs/
+
+**/*.sfx-jobs/
+
+# Owner-local external MCP enrollments and protected credentials
+**/*.external/
+**/.external-new-*/
+**/*.external.dpapi
+**/*.external-init.lock

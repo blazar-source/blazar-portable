@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "scope": "portable-alpha-installation-only",
+  "clients": [
+    {"id":"local-mcp-stdio", "status":"TRANSPORT_PASS", "evidence":"tests/test_portable_mcp.py; independent local SDK protocol smoke; not a real AI-model acceptance"},
+    {"id":"chatgpt-web", "status":"RESEARCHED", "evidence":"Owner deployment results do not transfer to this product"},
+    {"id":"claude-web", "status":"RESEARCHED", "evidence":"Remote HTTPS and auth not accepted in portable"},
+    {"id":"mistral-vibe-work", "status":"RESEARCHED", "evidence":"Owner deployment is a separate instance"},
+    {"id":"kimi-chat", "status":"RESEARCHED", "evidence":"Portable instance not tested"},
+    {"id":"qwen-desktop", "status":"RESEARCHED", "evidence":"Portable instance not tested"},
+    {"id":"grok-web", "status":"RESEARCHED", "evidence":"Portable instance not tested"}
+  ]
+}

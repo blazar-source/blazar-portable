@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>BLAZAR Portable · настройка</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/onboarding.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">B</div><div><strong>BLAZAR</strong><small>MCP BRIDGE <span class="accent">PORTABLE</span></small></div></div>
+      <div class="side-caption">Мастер локальной установки</div>
+      <nav id="step-nav" aria-label="Шаги установки">
+        <button type="button" data-step="0" class="active"><span class="num">01</span><span>Знакомство<small>Что будет установлено</small></span></button>
+        <button type="button" data-step="1"><span class="num">02</span><span>Подключение<small>Где работает Bridge</small></span></button>
+        <button type="button" data-step="2"><span class="num">03</span><span>Модули<small>Выбирай нужное</small></span></button>
+        <button type="button" data-step="3"><span class="num">04</span><span>Разрешения<small>Всё под контролем</small></span></button>
+        <button type="button" data-step="4"><span class="num">05</span><span>Проверка<small>До любых изменений</small></span></button>
+        <button type="button" data-step="5"><span class="num">06</span><span>Готово<small>Установка и запуск</small></span></button>
+      </nav>
+      <div class="sidebar-note"><a href="/external">Внешние MCP / External MCP</a></div>
+      <div class="sidebar-note"><span class="status-dot"></span><strong>Безопасный локальный режим</strong><p>Этот мастер доступен только на твоём компьютере. Сервисы, VPN, SSH и чужие проекты не меняет.</p></div>
+    </aside>
+    <main class="content">
+      <header><span class="eyebrow">BLAZAR PORTABLE · PRIVATE ALPHA</span><div class="header-tools"><span id="host-status" class="small-meta">Подключаюсь…</span><select id="language" aria-label="Language / Язык"><option value="ru">Русский</option><option value="en">English</option></select></div></header>
+      <div id="error" class="notification danger hidden" role="alert"></div>
+      <div id="notice" class="notification hidden" role="status"></div>
+      <div id="loading" class="loading">Проверяю локальный экземпляр…</div>
+      <div id="wizard" class="hidden">
+        <section data-panel="0" aria-labelledby="h0">
+          <div class="wizard-step-help"><strong>Что делать сейчас:</strong> выбери «Быстрый старт» или «Выбрать функции». <span>Результат: попадёшь к настройке BLAZAR. Если сомневаешься — начни с быстрого старта.</span></div>
+          <div class="hero-kicker">ТВОИ УСТРОЙСТВА · ТВОИ ПРАВИЛА</div>
+          <h1 id="h0">Привет! Настроим<br><span class="gradient">твой BLAZAR.</span></h1>
+          <p class="lead">Подключи свой ИИ к компьютеру. Выбери готовый набор функций или настрой всё сам. Установка и проверка — в этом окне.</p>
+          <div class="quick-actions"><button type="button" id="quick-start" class="button primary">Быстрый старт</button><button type="button" id="choose-modules" class="button secondary">Выбрать функции</button></div>
+          <p id="quick-description" class="small-meta"></p>
+          <div class="feature-grid">
+            <article class="feature"><span class="symbol">◈</span><strong>Начни на своём ПК</strong><p>Для локального подключения не нужен VPS. Готовая сборка содержит всё для запуска.</p></article>
+            <article class="feature"><span class="symbol">◎</span><strong>Модули по желанию</strong><p>Не нужен REAPER или Blender? Значит, ничего лишнего.</p></article>
+            <article class="feature"><span class="symbol">◇</span><strong>Явные разрешения</strong><p>Никаких незаметных полномочий, портов и действий на устройствах.</p></article>
+          </div>
+          <div class="callout">Локальная тестовая сборка. Подключение ChatGPT через защищённый туннель доступно в мастере; фактический вызов из чата проверяется отдельно. Остальные облачные подключения и устройства имеют свои условия.</div>
+        </section>
+        <section data-panel="1" class="hidden" aria-labelledby="h1">
+          <div class="wizard-step-help"><strong>Что сделать:</strong> оставь «На этом компьютере» и нажми «Дальше». <span>Результат: система будет готовить локальное подключение. Другие компьютеры или VPS сейчас подключать не требуется.</span></div>
+          <div class="hero-kicker">ШАГ 2 ИЗ 6 · ТОПОЛОГИЯ</div>
+          <h1 id="h1">Где будет работать Bridge?</h1>
+          <p class="lead">Начнём с надёжной основы — собственного компьютера. Позже добавим сервер и другие устройства, не нарушая действующие службы.</p>
+          <div class="choice selected"><span class="choice-icon">✓</span><div><strong>На этом компьютере <span class="tag good">ДОСТУПНО</span></strong><p>Windows 10/11 или Ubuntu LTS. MCP через локальный stdio, без открытых сетевых портов.</p></div></div>
+          <div class="choice disabled"><span class="choice-icon">◇</span><div><strong>Свой VPS / домашний сервер <span class="tag">СКОРО</span></strong><p>Понадобятся отдельные этапы защищённого подключения, авторизации и проверки существующего VPN.</p></div></div>
+          <div class="choice disabled"><span class="choice-icon">◇</span><div><strong>Несколько устройств <span class="tag">СКОРО</span></strong><p>Будут отдельные разрешения для каждого компьютера и безопасное сопряжение.</p></div></div>
+          <div id="machine-details" class="callout"></div>
+        </section>
+        <section data-panel="2" class="hidden" aria-labelledby="h2">
+          <div class="wizard-step-help"><strong>Что сделать:</strong> отметь нужные функции. <span>Результат: будет установлен только выбранный набор. Любую необязательную функцию можно добавить позднее.</span></div>
+          <div class="hero-kicker">ШАГ 3 ИЗ 6 · ВОЗМОЖНОСТИ</div>
+          <h1 id="h2">Только нужные инструменты.</h1>
+          <p class="lead">Core обязателен. Остальные можно включать по желанию, когда они пройдут проверки. Diagnostics доступен на всех поддерживаемых системах. Browser доступен на Windows при наличии Chrome. В автономной сборке Node.js и Playwright уже включены.</p>
+          <div id="module-list" class="module-grid"></div>
+            <div id="module-maintenance-box" class="callout hidden">
+              <label class="checkline"><select id="module-maintenance" aria-label="Module maintenance"></select><span id="module-maintenance-label"></span></label>
+              <p id="module-maintenance-note" class="small-meta"></p>
+            </div>
+          <div class="callout">Выключенный или ещё не выпущенный модуль <strong>не регистрирует MCP-инструменты</strong> и не требует своих зависимостей.</div>
+        </section>
+        <section data-panel="3" class="hidden" aria-labelledby="h3">
+          <div class="wizard-step-help"><strong>Что сделать:</strong> укажи папки и программы, к которым разрешаешь доступ. <span>Результат: BLAZAR увидит только выбранные области. При системных действиях, требующих администратора, Windows запросит отдельное подтверждение UAC; отказ не меняет уже сохранённые настройки.</span></div>
+          <div class="hero-kicker">ШАГ 4 ИЗ 6 · БЕЗОПАСНОСТЬ</div>
+          <h1 id="h3">Разрешения — только явные.</h1>
+          <p class="lead">Разрешения выдаются только выбранным модулям. Core и Diagnostics не управляют файлами. Browser использует отдельный профиль.</p>
+            <div id="chrome-access-box" class="hidden">
+              <label class="checkline"><input id="chrome-user-files" type="checkbox"><span>Chrome: все обычные файлы на доступных дисках</span></label>
+              <p class="small-meta">Один раз разреши работу с пользовательскими файлами без списка папок. Выбранный файл передаётся только указанному сайту. Системные и защищённые данные исключены.</p>
+            </div>
+            <div id="workspace-box" class="hidden">
+              <label for="workspace-roots">Рабочие папки (по одной в строке)</label>
+              <textarea id="workspace-roots" rows="4" placeholder="E:\Projects"></textarea>
+              <div id="workspace-suggestions" class="quick-actions"></div>
+              <p class="small-meta">Добавь папки, с которыми будет работать ассистент. Можно указать свои пути. Пустой список для Chrome означает работу с сайтами без передачи локальных файлов.</p>
+              <p class="small-meta">Команды терминала разрешаются отдельно локальным владельцем через grant-command. Включение файлов не разрешает произвольный shell.</p>
+            </div>
+            <div id="gui-apps-box" class="hidden">
+              <label for="gui-apps">Пути к разрешённым EXE приложений (по одному в строке)</label>
+              <textarea id="gui-apps" rows="3"></textarea>
+              <p class="small-meta">Поддерживаются Notepad, VS Code, Unity, Paint, Blender и Visual Studio. Для снимка экрана или ввода требуется локальное подтверждение.</p>
+            </div>
+            <div id="blender-box" class="hidden">
+              <label for="blender-exe">Blender: путь к установленному blender.exe</label>
+              <input id="blender-exe" type="text" placeholder="D:\Blender\blender.exe">
+              <label for="blender-root">Рабочая папка Blender</label>
+              <input id="blender-root" type="text" placeholder="D:\Projects">
+              <label><input id="blender-gpu" type="checkbox"> Разрешить GPU-рендеринг (может занимать видеопамять)</label>
+              <p class="small-meta">Фоновые операции создают новые файлы. Исходные проекты не перезаписываются.</p>
+            </div>
+            <div id="reaper-box" class="hidden">
+              <label for="reaper-python">REAPER MCP: путь к существующему python.exe</label>
+              <input id="reaper-python" type="text">
+              <label for="reaper-server">Путь к run_mcp_server.py</label>
+              <input id="reaper-server" type="text">
+              <p class="small-meta">Существующий reapy MCP необязателен; при наличии работает только на чтение.</p>
+              <label for="reaper-exe">Редактор проектов: путь к reaper.exe</label>
+              <input id="reaper-exe" type="text">
+              <label for="reaper-root">Рабочая папка проектов и WAV</label>
+              <input id="reaper-root" type="text">
+              <label for="reaper-ffmpeg">Путь к ffmpeg.exe для контрольного микса</label>
+              <input id="reaper-ffmpeg" type="text">
+              <p class="small-meta">Для редактирования заполни три последних поля. Новые RPP и копии аудио создаются отдельно. Экспорт предпросмотра выполняется FFmpeg, нативный рендер REAPER пока не принят.</p>
+            </div>
+            <div id="sfx-box" class="hidden">
+              <label for="sfx-exe">FFmpeg: путь к ffmpeg.exe</label>
+              <input id="sfx-exe" type="text">
+              <label for="sfx-root">Рабочая папка аудио</label>
+              <input id="sfx-root" type="text">
+                <p class="small-meta">Neural SFX (optional): existing ComfyUI Python, main.py and model root.</p>
+                <label for="sfx-python">ComfyUI python.exe</label>
+                <input id="sfx-python" type="text">
+                <label for="sfx-main">ComfyUI main.py</label>
+                <input id="sfx-main" type="text">
+                <label for="sfx-models">Stable Audio model root</label>
+                <input id="sfx-models" type="text">
+                <p class="small-meta">Leave these three fields empty for procedural/FFmpeg only. Neural mode uses a separate local job runner and GPU.</p>
+              <p class="small-meta">Обработка и процедурные эффекты. Нейросетевой режим требует отдельно настроенных локальных моделей.</p>
+            </div>
+            <div id="mail-box" class="hidden">
+              <label for="mail-exe">Mail MCP: путь к установленному email-mcp.exe</label>
+              <input id="mail-exe" type="text">
+              <label for="mail-accounts">Имена разрешённых аккаунтов (по одному в строке)</label>
+              <textarea id="mail-accounts" rows="3"></textarea>
+              <p class="small-meta">Настрой аккаунты в самом email-mcp. Здесь пароли не вводятся. Доступ только на чтение.</p>
+            </div>
+            <div id="linux-box" class="hidden">
+              <label for="linux-port">Linux Agent: локальный порт SSH-туннеля</label>
+              <input id="linux-port" type="number" min="1024" max="65535" value="7100">
+              <label for="linux-roots">Разрешённые папки Linux (по одной в строке)</label>
+              <textarea id="linux-roots" rows="3"></textarea>
+              <label><input id="linux-commands" type="checkbox"> Разрешить Bash-задания с правами владельца Linux (не песочница)</label>
+              <p class="small-meta">Сначала настрой отдельный Linux Agent и защищённый SSH-туннель. Импортируй приватный файл сопряжения локальной командой pair-linux. Секреты в мастер не вставляются.</p>
+            </div>
+            <div id="gateway-box" class="hidden">
+              <label for="gateway-port">Gateway: локальный порт HTTP</label>
+              <input id="gateway-port" type="number" min="1024" max="65535" value="8766">
+              <label for="gateway-url">Внешний HTTPS-адрес (необязательно)</label>
+              <input id="gateway-url" type="text" placeholder="https://bridge.example.com/mcp">
+              <p class="small-meta">Создай клиента локальной командой gateway-init. Bridge слушает только loopback. Внешний TLS-прокси и SSH-туннель настраиваются отдельно. Доступны Core, Diagnostics и выбранный Linux Agent.</p>
+            </div>
+            <div class="callout">Telegram пока не подключён.</div>
+          </section>
+        <section data-panel="4" class="hidden" aria-labelledby="h4">
+          <div class="wizard-step-help"><strong>Что сделать:</strong> нажми «Проверить установку», затем прочитай результаты. <span>Результат: увидишь количество доступных инструментов и возможные ошибки. Пока ничего не меняется.</span></div>
+          <div class="hero-kicker">ШАГ 5 ИЗ 6 · ПРЕДВАРИТЕЛЬНАЯ ПРОВЕРКА</div>
+          <h1 id="h4">Проверим всё заранее.</h1>
+          <p class="lead">Сверим доступность модулей, настоящий каталог MCP-инструментов и путь к настройкам. Это проверка без записи файлов.</p>
+          <div class="details-list">
+            <div><span>Место настройки</span><code id="config-location"></code></div>
+            <div><span>Выбранные модули</span><strong id="module-summary"></strong></div>
+            <div><span>Разрешения</span><strong>Только явно выбранные области</strong></div>
+          </div>
+          <button type="button" id="preview" class="button primary">Проверить установку</button>
+          <div id="preview-results" class="preview hidden" aria-live="polite">
+            <h2><span class="status-dot"></span> Проверка пройдена</h2>
+            <p id="preview-description"></p>
+            <div><span>Настоящих MCP-инструментов: </span><strong id="tool-count"></strong></div>
+            <ul id="tool-list"></ul>
+            <div class="note">Ничего не установлено автоматически. Перейди к шагу 6 и подтверди изменение.</div>
+          </div>
+        </section>
+        <section data-panel="5" class="hidden" aria-labelledby="h5">
+          <div class="wizard-step-help"><strong>Что сделать:</strong> подтверди настройки и нажми «Сохранить настройки и проверить». <span>Результат: увидишь «Настройки готовы!», а затем подключишь выбранный ИИ-клиент. Если сохранение не удалось, исправь указанную проблему и повтори.</span></div>
+          <div class="hero-kicker">ШАГ 6 ИЗ 6 · ЗАВЕРШЕНИЕ</div>
+          <h1 id="h5">Готов к запуску.</h1>
+          <p class="lead">Подтверди запись собственных настроек Portable. Мастер сохраняет выбранные функции и настройки. Подключение Chrome — отдельная кнопка после сохранения.</p>
+          <div id="confirm-box" class="confirm-box">
+            <strong id="confirm-description">Для продолжения нужна проверка на предыдущем шаге.</strong>
+            <label id="replace-label" class="checkline hidden"><input type="checkbox" id="replace-existing"> <span>Я согласен заменить существующий <strong>файл настроек Portable</strong>.</span></label>
+            <label class="checkline"><input type="checkbox" id="explicit-confirm"> <span>Подтверждаю создание или обновление локальной конфигурации. Понимаю, что другие службы не изменятся.</span></label>
+            <button type="button" id="apply" class="button primary" disabled>Сохранить настройки и проверить</button>
+          </div>
+          <div id="installed" class="installed hidden" role="status">
+            <div class="success-heading"><span>✓</span><div><strong>Настройки готовы!</strong><small id="installed-note">Локальный MCP прошёл проверку.</small></div></div>
+            <div id="chrome-onboarding" class="callout hidden">
+              <h2>Подключи свой обычный Chrome</h2>
+              <p id="chrome-setup-hint">Один раз подготовь подключение. Твои вкладки, профиль и аккаунты останутся на месте.</p>
+              <button type="button" id="chrome-setup" class="button primary">Подготовить Chrome</button>
+              <div id="chrome-setup-result" class="hidden">
+                <ol>
+                  <li>В Chrome открой <code>chrome://extensions/</code> и включи «Режим разработчика».</li>
+                  <li>Нажми «Загрузить распакованное расширение» и выбери папку ниже.</li>
+                  <li>Открой BLAZAR Browser, нажми Connect / Enable. Для скачивания файлов — Enable downloads.</li>
+                </ol>
+                <div class="command-block"><label for="chrome-folder">Папка расширения</label><textarea id="chrome-folder" rows="2" readonly spellcheck="false"></textarea><button type="button" id="copy-chrome-folder" class="button secondary">Скопировать путь</button></div>
+                <button type="button" id="chrome-check" class="button secondary">Проверить подключение Chrome</button>
+                <p id="chrome-check-result" class="small-meta" aria-live="polite"></p>
+              </div>
+            </div>
+            <h2>Подключи ИИ-клиент</h2>
+            <ol>
+              <li>Открой настройки своего локального MCP-клиента.</li>
+              <li>Добавь сервер с командой и аргументами ниже.</li>
+              <li>Подключись и проверь инструмент <code>portable_status</code>.</li>
+            </ol>
+            <div class="command-block"><label for="client-config">Настройки для локального MCP-клиента</label><button type="button" id="copy-json" class="button primary">Скопировать настройки</button><textarea id="client-config" rows="9" readonly spellcheck="false"></textarea></div>
+            <details><summary>Дополнительно: команда запуска вручную</summary><div class="command-block"><label for="launch-command">Команда запуска</label><textarea id="launch-command" rows="4" readonly spellcheck="false"></textarea><button type="button" id="copy-command" class="button secondary">Скопировать</button></div></details>
+            <button type="button" id="verify" class="button secondary">Проверить MCP ещё раз</button>
+            <p id="verify-result" class="small-meta">Подключение к настоящей модели отдельно ещё не проверено.</p>
+            <section id="chatgpt-onboarding" class="module-card" aria-labelledby="chatgpt-title">
+              <h3 id="chatgpt-title">Подключить ChatGPT — четыре шага</h3>
+              <p class="connect-intro">Двигайся сверху вниз. На каждом шаге написано, что сделать и какой результат ожидать. Пароли и API-ключи сюда не нужны.</p>
+              <div id="setup-next-guide" class="connect-step" aria-labelledby="setup-next-title">
+                <h4 id="setup-next-title">Что делать дальше</h4>
+                <p id="setup-next-message" class="connect-feedback" aria-live="polite"></p>
+                <button id="setup-next-button" type="button" class="button primary">Перейти к действию</button>
+              </div>
+              <p><a href="/external">Управлять внешними MCP</a></p>
+              <ol class="connect-step-list">
+                <li class="connect-step" id="chatgpt-step-1">
+                  <h4>Шаг 1. Сохрани BLAZAR</h4>
+                  <p>Если настройки ещё не сохранены, вернись к кнопке «Применить» выше. Переходи дальше, когда появится сообщение об успешной установке.</p>
+                  <p id="chatgpt-local-ready" class="connect-feedback" aria-live="polite">Пока не проверено.</p>
+                  <p class="connect-expected">Результат: BLAZAR установлен, инструменты выбраны.</p>
+                </li>
+                <li class="connect-step" id="chatgpt-step-2">
+                  <h4>Шаг 2. Найди свой Tunnel ID</h4>
+                  <p>Открой <a href="https://platform.openai.com/settings/organization/tunnels" target="_blank" rel="noopener noreferrer">OpenAI Platform → Tunnels</a>. Найди уже созданный туннель BLAZAR и скопируй его ID. Новый туннель создавать не нужно, если рабочий уже есть.</p>
+                  <label class="field" for="chatgpt-tunnel-id"><span>Вставь сюда Tunnel ID</span><input id="chatgpt-tunnel-id" type="text" spellcheck="false" autocomplete="off" placeholder="tunnel_0123456789abcdef0123456789abcdef" maxlength="135" aria-describedby="chatgpt-tunnel-help"><small id="chatgpt-tunnel-help">Он начинается с <code>tunnel_</code>. Это не пароль и не API-ключ. Другие данные сюда не вводи.</small></label>
+                  <div class="connect-component" id="tunnel-client-installation">
+                    <h5>Есть ли tunnel-client на этом компьютере?</h5>
+                    <p>Эта программа соединяет BLAZAR с ChatGPT. Мастер проверит, установлена ли она уже. Если да — ничего переустанавливать не нужно.</p>
+                    <p id="tunnel-client-status" class="connect-feedback" aria-live="polite">Проверка ещё не выполнялась.</p>
+                    <button id="check-tunnel-client" type="button" class="button secondary">Проверить наличие</button>
+                    <div id="tunnel-client-install-options" class="hidden">
+                      <p class="connect-expected">Если программа не найдена, нажми «Установить для меня». BLAZAR скачает её с официального GitHub OpenAI и сверит SHA-256. Учётные данные не запрашиваются.</p>
+                      <button id="install-tunnel-client" type="button" class="button primary">Установить для меня</button>
+                      <details id="tunnel-install-admin-options">
+                        <summary>Нужно установить для всех пользователей?</summary>
+                        <p>Выбери этот вариант, если tunnel-client должен быть доступен всем учётным записям Windows. После твоего согласия Windows покажет стандартное окно UAC. Отказ не удалит прежнюю установку.</p>
+                        <label class="checkline"><input id="tunnel-admin-confirm" type="checkbox"> Разрешаю системную установку официального tunnel-client</label>
+                        <button id="install-tunnel-client-system" type="button" class="button secondary" disabled>Установить для всех (запрос UAC)</button>
+                      </details>
+                    </div>
+                    <p id="tunnel-client-install-result" class="connect-expected" aria-live="polite"></p>
+                    <p class="connect-expected">Результат: tunnel-client найден или установлен и проверен. Сам туннель при этом ещё не запускается.</p>
+                  </div>
+                  <details><summary>Нет Tunnel ID? Что делать?</summary><p>Сначала настрой Secure MCP Tunnel по <a href="https://developers.openai.com/api/docs/guides/secure-mcp-tunnels" target="_blank" rel="noopener noreferrer">официальной инструкции OpenAI</a> или попроси администратора подготовить его. Текущая версия мастера пока не создаёт туннели автоматически. Не вводи API-ключ в это поле.</p></details>
+                  <p class="connect-expected">Результат: скопирован ID уже существующего туннеля.</p>
+                </li>
+                <li class="connect-step" id="chatgpt-step-3">
+                  <h4>Шаг 3. Проверь BLAZAR</h4>
+                  <p>Нажми кнопку. Мастер сам вызовет локальный инструмент и проверит настройки. Туннель и ChatGPT при этом не изменятся.</p>
+                  <button type="button" class="button primary" id="prepare-chatgpt">Проверить BLAZAR</button>
+                  <p id="chatgpt-setup-status" class="connect-feedback" aria-live="polite">Ещё не проверено. Сначала вставь Tunnel ID из шага 2.</p>
+                  <div id="chatgpt-setup-result" class="hidden">
+                    <p id="chatgpt-local-proof" class="connect-feedback">Локальная проверка выполнена.</p>
+                    <p id="chatgpt-external-proof" class="connect-feedback hidden" aria-live="polite"></p>
+                    <p id="chatgpt-profile-proof" class="connect-feedback" aria-live="polite">Профиль туннеля ещё не проверен.</p>
+                    <div class="connect-component" id="tunnel-runtime-vault">
+                      <h5>Runtime-ключ для Secure MCP Tunnel</h5>
+                      <p>Нужен один ключ с разрешением Tunnels Read + Use. Открой <a href="https://platform.openai.com/settings/organization/api-keys" target="_blank" rel="noopener noreferrer">OpenAI Platform → API Keys</a> для создания ключа.</p>
+                      <p>Нажми «Ввести ключ»: откроется отдельное системное окно со скрытым вводом. Ключ не передаётся в браузер и не добавляется в настройки ChatGPT.</p>
+                      <p id="tunnel-key-status" class="connect-feedback" aria-live="polite">Наличие ключа ещё не проверено.</p>
+                      <button id="check-tunnel-key" type="button" class="button secondary">Проверить ключ</button>
+                      <button id="enroll-tunnel-key" type="button" class="button primary">Ввести ключ в системном окне</button>
+                      <p id="tunnel-key-action-result" class="connect-expected" aria-live="polite"></p>
+                      <details id="tunnel-key-revoke-details">
+                        <summary>Отозвать сохранённый ключ на этом компьютере</summary>
+                        <p>Отзыв локального ключа не удаляет сам OpenAI API key из Platform. Для полного отключения также отзови ключ в OpenAI Platform. Перед отзывом останови ранее запущенный tunnel-client.</p>
+                        <label class="checkline"><input type="checkbox" id="tunnel-key-revoke-confirm"> Подтверждаю удаление локально сохранённого runtime-ключа.</label>
+                        <button id="revoke-tunnel-key" type="button" class="button secondary" disabled>Удалить локальный ключ</button>
+                      </details>
+                    </div>
+                    <p id="chatgpt-next-action" class="connect-expected">Следующее действие будет показано после проверки.</p>
+                    <details id="chatgpt-admin-steps"><summary>Для администратора: подготовка tunnel-client</summary>
+                      <p>Если этот профиль уже существует и работает, не выполняй <code>init</code> повторно. Один Tunnel ID не должен использоваться одновременно двумя запущенными клиентами.</p>
+                      <p>Команды не содержат ключей. Runtime API key задаётся отдельно и защищённо на компьютере, где работает tunnel-client.</p>
+                      <div class="command-block">
+                        <label for="chatgpt-profile-commands">Команды для администратора</label>
+                        <textarea id="chatgpt-profile-commands" rows="8" readonly spellcheck="false"></textarea>
+                        <button id="copy-chatgpt-commands" type="button" class="button secondary">Скопировать команды</button>
+                      </div>
+                    </details>
+                  </div>
+                  <p class="connect-expected">Результат: локальная проверка PASS и понятное следующее действие. Это ещё не подтверждение связи с ChatGPT.</p>
+                </li>
+                <li class="connect-step" id="tunnel-lifecycle">
+                  <h4>Управление локальным туннелем</h4>
+                  <p>Подключение запускается по кнопке или после явного включения автоподключения. Закрытие мастера не отключает туннель.</p>
+                  <div class="connect-actions">
+                    <button type="button" class="button primary" id="tunnel-connect">Подключить туннель</button>
+                    <button type="button" class="button secondary" id="tunnel-status">Проверить туннель</button>
+                    <button type="button" class="button secondary" id="tunnel-reconnect">Переподключить туннель</button>
+                    <button type="button" class="button secondary" id="tunnel-disconnect">Отключить туннель</button>
+                  </div>
+                  <p id="tunnel-lifecycle-status" aria-live="polite">Локальный туннель ещё не проверен.</p>
+                  <label class="field" for="tunnel-recovery-toggle"><span>Автоподключение при входе</span>
+                    <select id="tunnel-recovery-toggle"><option value="off">Выкл</option><option value="on">Вкл</option></select>
+                  </label>
+                  <p id="tunnel-recovery-status" aria-live="polite">Автоподключение выключено.</p>
+                  <p>Отключить туннель ставит восстановление на паузу до кнопки Подключить или Переподключить. Выключение автоподключения сохраняет ключ и работающий туннель.</p>
+                  <p id="tunnel-recovery-help" aria-live="polite"></p>
+                  <p>READY означает готовность локального туннеля. Вызов модели ChatGPT проверяется отдельно.</p>
+                </li>
+                <li class="connect-step" id="chatgpt-step-4">
+                  <h4>Шаг 4. Добавь BLAZAR в ChatGPT</h4>
+                  <p>Открой ChatGPT в браузере → <strong>Plugins → + → Add custom MCP server</strong>. Назови подключение <strong>BLAZAR</strong>, выбери <strong>Connection: Tunnel</strong> и укажи свой Tunnel ID. Подтверди создание плагина.</p>
+                  <p><a class="button" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">Открыть ChatGPT</a></p>
+                  <p>В новом чате выбери BLAZAR через <code>@</code> и отправь проверочный запрос:</p>
+                  <div class="command-block">
+                    <label for="chatgpt-test-prompt">Текст для проверки</label>
+                    <textarea id="chatgpt-test-prompt" rows="2" readonly spellcheck="false">Вызови инструмент portable_status и покажи его фактический ответ.</textarea>
+                    <button id="copy-chatgpt-prompt" type="button" class="button secondary">Скопировать запрос</button>
+                  </div>
+                  <p id="chatgpt-remote-proof" class="connect-feedback" aria-live="polite">ChatGPT пока не проверен: нужен реальный ответ инструмента из чата.</p>
+                  <p class="connect-expected">Результат: ChatGPT вернул ответ инструмента, а не просто написал «подключено».</p>
+                </li>
+              </ol>
+              <p class="small-meta">Подключение через OpenAI Secure MCP Tunnel настраивается отдельно. Мастер не просит пароли, не создаёт новый туннель и не объявляет ChatGPT подключённым без фактической проверки.</p>
+            </section>
+          </div>
+        </section>
+        <footer class="controls"><button type="button" id="back" class="button secondary">Назад</button><span id="step-counter">1 / 6</span><button type="button" id="next" class="button primary">Дальше</button></footer>
+      </div>
+      <footer class="footer">BLAZAR MCP Bridge Portable · локальная alpha · <span id="app-version"></span> · Настройки хранятся на этом компьютере.</footer>
+    </main>
+  </div>
+</body>
+</html>
