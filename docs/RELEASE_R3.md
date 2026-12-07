@@ -12,6 +12,10 @@
 | Public package provenance | Separate rebuilt Core/Recovery, original CPython DLLs checked against official archive, excluded unnecessary Windows UCRT/APISet and MFC |
 | Public package licenses | Original notices, component inventory, Certifi source and binary terms included |
 | Public rebuild smoke | Frozen Core resources and Recovery opt-out smoke PASS |
+| Public package regression | 16 passed, 1 platform skip |
+| Exact public Windows installer | Offline Sandbox terms gate, clean installation, DPAPI, automatic Recovery, active upgrade, Repair, uninstall and reinstall PASS |
+| Exact standalone ZIP | 173 entries verified; offline Sandbox local MCP initialize/list/portable_status PASS; official MCP SDK frozen smoke PASS |
+| Anonymous public downloads | Full EXE and ZIP downloaded from GitHub without authentication; both SHA-256 digests match the published checksums and accepted artifacts |
 | New R3 cloud ChatGPT model call | Deferred, not verified |
 | Telegram, other MCP clients, new Linux R3 acceptance | Deferred / not verified |
 
@@ -21,7 +25,7 @@ R3 maintenance applies to the standard current-user Windows install. It verifies
 
 ## Distribution / Распространение
 
-Download the EXE or standalone ZIP from the [R3 release](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3) and compare SHA256SUMS.txt. The source archive is a different asset. See [binary terms](../BINARY_TERMS.txt) and [third-party notices](THIRD_PARTY_NOTICES.md). No signing claim is made. Local acceptance is not cloud, all-client, independent or full security acceptance. Current tested runtime is CPython 3.11.9 / OpenSSL 3.0.13; a security-refresh build is a separate task.
+Download the [Windows installer EXE](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-Setup-R3-Windows-x64.exe) or [standalone ZIP](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-R3-Windows-x64.zip) from the [R3 release](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3) and compare [SHA256SUMS.txt](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/SHA256SUMS.txt). Publication of the Windows R3 alpha is complete. Both public downloads were independently accepted. The binary build tag remains pinned to the original accepted build. The source archive is a different asset. See [binary terms](../BINARY_TERMS.txt) and [third-party notices](THIRD_PARTY_NOTICES.md). No signing claim is made. Local acceptance is not cloud, all-client, independent or full security acceptance. Current tested runtime is CPython 3.11.9 / OpenSSL 3.0.13; a security-refresh build is a separate task.
 
 This repository starts from a clean product snapshot; private development history, live infrastructure evidence, profiles, credentials and operational logs are not published.
 
@@ -29,4 +33,4 @@ This repository starts from a clean product snapshot; private development histor
 
 ## Русский
 
-R3 прошёл расширенную регрессию и проверку жизненного цикла установки. Публичная сборка содержит оригинальные лицензии зависимостей и условия установки. Код приложения сохранён, изменена упаковка. Облачный вызов ChatGPT, Telegram и проверка остальных клиентов отложены. Сборка неподписанная.
+R3 прошёл расширенную регрессию и проверку жизненного цикла установки. Публичная сборка содержит оригинальные лицензии зависимостей и условия установки. Готовые EXE и автономный ZIP опубликованы, скачаны без авторизации и проверены по SHA-256. Публичный выпуск R3 завершён. Код приложения сохранён, изменена упаковка. Облачный вызов ChatGPT, Telegram и проверка остальных клиентов отложены. Сборка неподписанная.
