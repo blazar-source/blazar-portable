@@ -2,7 +2,7 @@
 
 [Русский](CHATGPT_CONNECT.md) · [Quick start](QUICK_START.en.md)
 
-This guide applies to the frozen Windows Portable build. The public alpha currently contains source; see [build instructions](BUILD_FROM_SOURCE.md). R3 local acceptance passed, but a new real ChatGPT model call was deferred. Tunnel readiness is not proof of a model call.
+This guide applies to the frozen Windows Portable build. Download the reviewed Windows R3 release; [source build instructions](BUILD_FROM_SOURCE.md) are separate. R3 local acceptance passed, but a new real ChatGPT model call was deferred. Tunnel readiness is not proof of a model call.
 
 ## 1. Prepare your installation
 

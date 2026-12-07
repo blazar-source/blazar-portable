@@ -4,7 +4,7 @@
 
 Copy the prompt below into an agent that can operate your computer. If it has no computer access, it should guide you through the same steps.
 
-The current public R3 release is source-only. The agent should use the source bootstrap by default; do not assume public binaries exist.
+Use the official Windows x64 EXE by default. It includes Python/MCP. The standalone ZIP and source bootstrap are alternatives.
 
 ## Copyable prompt
 
@@ -12,15 +12,15 @@ The current public R3 release is source-only. The agent should use the source bo
 Help me install and connect BLAZAR MCP Bridge Portable on my computer.
 
 Official repository: https://github.com/blazar-source/blazar-portable
-Public release: https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3-source
+Public release: https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3
 Read README.en.md, docs/PORTABLE_INSTALLER.md, docs/QUICK_START.en.md, docs/CHATGPT_CONNECT.en.md, docs/EXTERNAL_MCP_MANAGER.en.md and SECURITY.md for the selected version.
 
 Goal: BLAZAR runs on my own device with my existing AI client. Finish with a real, harmless portable_status call from that client, not just a local launch.
 
-1. Identify my OS, architecture, existing Portable installation and version, and selected AI client. Ask only for unknown information. Prefer the documented source bootstrap unless a reviewed binary is available. Do not promise unverified platform support.
-2. Identify the agreed release. For the public source alpha download Source code (zip) from the official release, verify the release/tag and extract into a separate directory. If Python 3.11+ is missing, guide me to python.org; use Start-BLAZAR-Portable.cmd on Windows or the documented Linux bootstrap. Do not fetch a prebuilt binary from unofficial sources. If I supply a separately verified installer, verify its SHA-256 and signature when provided. Do not build an EXE unless I separately request it.
+1. Identify my OS, architecture, existing Portable installation and version, and selected AI client. Ask only for unknown information. Prefer the public current-user Windows x64 EXE; use the documented source bootstrap on supported Linux when no verified binary is available. Do not promise unverified platform support.
+2. Use the official R3 release assets: BLAZAR-Portable-Setup-R3-Windows-x64.exe (recommended) or BLAZAR-Portable-R3-Windows-x64.zip. Verify the SHA256SUMS.txt from the same release; check signature when provided. Read BINARY_TERMS.txt and the third-party notices. Do not fetch unofficial builds, confuse Source code (zip) with the standalone ZIP, or install Python/Git for the binary. Stop if the checksum fails. Do not build from source without a separate request.
 3. Preserve existing settings and permissions; leave credentials in the OS vault. Check active jobs, close only this instance's wizard and active MCP connection, and use the supported Repair/upgrade workflow. In versions with verified automatic Recovery maintenance, do not manually turn off auto-connect: the installer preserves and restores it. If maintenance is interrupted, retry repair with the same reviewed version; never delete the journal, profile or keys. Do not create another instance using the same profile. Inspect uncertain outcomes before retrying.
-4. With my approval, start the documented bootstrap or the reviewed installer under my ordinary user account. An unsigned private binary requires my informed decision. Do not disable antivirus, SmartScreen, signature checks or other protections. Only I confirm UAC for a specific necessary operation. Do not change global permissions, SSH, VPN, firewall or unrelated services.
+4. With my approval, start the documented bootstrap or the reviewed installer under my ordinary user account. An unsigned private binary requires my informed decision. Do not disable antivirus, SmartScreen, signature checks or other protections. Only I confirm UAC for a specific necessary operation. Do not change global permissions, SSH, VPN, firewall or unrelated services. I personally review and accept the binary terms in Setup. For silent setup, /ACCEPTTERMS=1 is allowed only after my explicit agreement. For ZIP, extract the complete archive to a separate folder; do not overwrite an installed instance.
 5. Open the wizard. Select my language, Quick Start or the agreed modules. Explain permissions and avoid unnecessary privileges. Preview and save. If this version supports resuming saved setup, reuse it without another Apply. Follow the one-time Chrome instructions and preserve my browser profile and sign-ins. In source mode begin with Core and Diagnostics; frozen-only Chrome/tunnel setup requires a separately reviewed binary.
 6. Connect my chosen AI client using its supported official procedure. For ChatGPT use the wizard and current official instructions at https://developers.openai.com/api/docs/guides/secure-mcp-tunnels . When Secure MCP Tunnel is required, reuse an existing verified Tunnel ID only if it belongs to this instance; never attach a foreign or occupied profile. Ask me before creating a tunnel, key or plugin. If the official tunnel-client is missing, use the supported current-user installation available in this version.
 7. I personally sign in, approve OAuth and enter keys in the protected system dialog. Never ask me to put secrets in chat, project files, command lines, URLs, screenshots or Git. Use the supported OS vault (DPAPI / Secret Service) and least required privileges.
@@ -35,4 +35,4 @@ Report: installed version and source, actual passed checks, unresolved steps and
 
 After setup, manage whole applications through External MCP if available in the selected version: add, authorize, refresh and publish tools, disable or remove. Provider authorization and paid operations require separate approval. Local PASS, a ready tunnel and an actual model response are distinct evidence.
 
-For supplied binary assets compare SHA256SUMS.txt. The current public source release has no standalone EXE/ZIP assets.
+The installer and standalone ZIP are public release assets. Source code is a separate alternative. Verify SHA256SUMS.txt.

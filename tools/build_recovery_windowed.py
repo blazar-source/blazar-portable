@@ -67,7 +67,8 @@ def command(root: Path, temporary_dist: Path, work_dir: Path,
 
 
 def build(core_bundle: Path, work_dir: Path, *, root: Path = ROOT,
-          interpreter: str | None = None, runner=None, verify_smoke: bool = True) -> dict:
+          interpreter: str | None = None, runner=None, verify_smoke: bool = True,
+          public_windows: bool = False) -> dict:
     if os.name != "nt":
         raise RuntimeError("The GUI recovery executable must be built on Windows")
     core_bundle = core_bundle.resolve(strict=True)
@@ -86,7 +87,11 @@ def build(core_bundle: Path, work_dir: Path, *, root: Path = ROOT,
     with tempfile.TemporaryDirectory(prefix="recovery-pe-", dir=work_dir) as d:
         stage = Path(d)
         args = command(root, stage, work_dir, interpreter=interpreter)
-        run(args, cwd=str(root), check=True, timeout=1200)
+        if public_windows:
+            from public_windows_payload import freeze
+            freeze(args, cwd=str(root), runner=run)
+        else:
+            run(args, cwd=str(root), check=True, timeout=1200)
         candidate = stage / NAME
         if not candidate.is_file() or candidate.is_symlink():
             raise RuntimeError("PyInstaller did not produce the recovery GUI EXE")
@@ -126,8 +131,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--core-bundle", type=Path, required=True)
     parser.add_argument("--work-dir", type=Path, required=True)
+    parser.add_argument("--public-windows", action="store_true")
     args = parser.parse_args()
-    result = build(args.core_bundle, args.work_dir)
+    result = build(args.core_bundle, args.work_dir, public_windows=args.public_windows)
     print("BLAZAR_RECOVERY_WINDOWED_PASS " + json.dumps(result, sort_keys=True))
     return 0
 

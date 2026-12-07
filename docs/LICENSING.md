@@ -62,4 +62,10 @@ https://polyformproject.org/licenses/noncommercial/1.0.0
 
 ## R3 distribution status
 
-Public R3 contains source only. The prebuilt EXE and standalone ZIP are retained privately pending completion of redistribution checks for bundled native libraries and notices. No public binary is offered by this source release.
+Public Windows R3 includes original upstream notices and the component
+inventory in the EXE and ZIP. Windows supplies its own UCRT; unused MFC
+is excluded. CPython's bundled Microsoft runtime is byte-identical to
+the official archive. Read [binary terms](../BINARY_TERMS.txt) and
+[third-party notices](THIRD_PARTY_NOTICES.md). Source-only and previous
+private binary builds remain distinct. This is not a legal opinion or a
+claim that every future dependency may be redistributed.

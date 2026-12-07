@@ -1,6 +1,6 @@
 # Security / Безопасность
 
-BLAZAR Portable R3 is a public source alpha. It runs with the permissions of
+BLAZAR Portable R3 is a public Windows alpha. It runs with the permissions of
 the current user; it is not an operating-system sandbox. Use only your own
 authorized devices, workspaces and accounts. Enable only needed modules.
 
@@ -22,9 +22,7 @@ authorized devices, workspaces and accounts. Enable only needed modules.
   using GitHub private vulnerability reporting if available; otherwise
   request a private maintainer contact without including sensitive details.
 
-Public source is distinct from the maintainer's private deployments. Binary
-distribution, signing, independent review and additional client/platform
-acceptance remain separate gates. See [R3 release status](docs/RELEASE_R3.md)
+Public Windows R3 is distinct from the maintainer's private deployments. Signing, independent review, runtime security refresh and additional client/platform acceptance remain separate gates. See [R3 release status](docs/RELEASE_R3.md)
 and [licensing](docs/LICENSING.md).
 
 На русском: подключай только свои устройства и разрешённые папки; не

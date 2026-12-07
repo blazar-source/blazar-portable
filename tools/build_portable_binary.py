@@ -44,6 +44,7 @@ def tunnel_data_arguments(root: Path = ROOT) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--public-windows", action="store_true", help="Exclude OS-only CRT and unused MFC from Windows distribution")
     parser.add_argument("--dist-dir", type=Path, default=ROOT / "dist",
                         help="Separate candidate output; does not select a live installation")
     parser.add_argument("--work-dir", type=Path, default=ROOT / "build",
@@ -90,7 +91,13 @@ def main() -> int:
         for name in ("node.exe", "node-LICENSE.txt", "playwright-core.tgz"):
             arguments[-1:-1] = ["--add-data",
                 f"{ROOT / 'portable/browser_payload' / name}{os.pathsep}portable/browser_payload"]
-    subprocess.run(arguments, cwd=ROOT, check=True, timeout=1200)
+    if options.public_windows:
+        if os.name != "nt":
+            raise SystemExit("Public Windows packaging must run on Windows")
+        from public_windows_payload import freeze
+        freeze(arguments, cwd=ROOT)
+    else:
+        subprocess.run(arguments, cwd=ROOT, check=True, timeout=1200)
     exe = dist / "BLAZAR-Portable" / ("BLAZAR-Portable.exe" if os.name == "nt" else "BLAZAR-Portable")
     if not exe.is_file():
         raise SystemExit("PyInstaller did not produce the expected executable")
@@ -100,7 +107,8 @@ def main() -> int:
         subprocess.run(
             [sys.executable, str(ROOT / "tools/build_recovery_windowed.py"),
              "--core-bundle", str(exe.parent),
-             "--work-dir", str(work / "windowed-recovery")],
+               "--work-dir", str(work / "windowed-recovery"),
+               *(["--public-windows"] if options.public_windows else [])],
             cwd=ROOT, check=True, timeout=1500,
         )
     # Keep project license and copyright notice beside the executable.

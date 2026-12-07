@@ -1,6 +1,6 @@
 # BLAZAR Portable — installer/bootstrap alpha
 
-**This is the source bootstrap; public R3 is source-only.** It is a
+**This is the optional source bootstrap; Windows users can download the ready-made R3 EXE or ZIP.** It is a
 one-launch setup *once Python 3.11+ is installed*, without manually creating
 a virtual environment or running `pip`. Python must not be run as root/sudo.
 

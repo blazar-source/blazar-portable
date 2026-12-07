@@ -72,7 +72,7 @@ assert (root / 'docs/ACCEPTANCE_INSTALLER_2026-11-16.md').is_file()
 assert (root / 'docs/ACCEPTANCE_HARDENING_2026-11-16.md').is_file()
 assert (root / 'packaging/windows/portable-installer.nsi').is_file()
 assert (root / 'tools/build_portable_installer.py').is_file()
-assert 'public' in (root / 'README.en.md').read_text(encoding='utf-8').lower() and '(docs/RELEASE_R3.md)' in readme
+assert 'BLAZAR-Portable-Setup-R3-Windows-x64.exe' in readme and 'BLAZAR-Portable-R3-Windows-x64.zip' in readme
 assert (root / 'portable/desktop_entry.py').is_file()
 assert (root / 'tools/build_portable_binary.py').is_file()
 assert 'BLAZAR-Portable.exe' in readme

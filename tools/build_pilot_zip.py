@@ -58,19 +58,24 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def validate_bundle_root(bundle: Path, platform: str):
+def validate_bundle_root(bundle: Path, platform: str, *, public_windows=False):
     """Reject missing, foreign, or altered root payloads before packaging."""
     executable = "BLAZAR-Portable.exe" if platform == "Windows" else "BLAZAR-Portable"
     expected = {executable, "_internal", "LICENSE", "NOTICE"}
     if platform == "Windows":
         expected |= {"BLAZAR-Portable-Recovery.exe", "portable-recovery-package.json"}
+    if public_windows:
+        if platform != "Windows":
+            raise ValueError("Public R3 package is Windows only")
+        expected |= {"BINARY_TERMS.txt", "THIRD_PARTY_NOTICES.txt",
+                     "THIRD_PARTY_COMPONENTS.json", "THIRD_PARTY_SOURCE"}
     if bundle.is_symlink() or {p.name for p in bundle.iterdir()} != expected:
         raise ValueError("Unexpected frozen bundle root inventory")
     for name in expected:
         p = bundle / name
         if p.is_symlink() or (hasattr(p, "is_junction") and p.is_junction()):
             raise ValueError("Linked bundle root member: " + name)
-        if name == "_internal":
+        if name in {"_internal", "THIRD_PARTY_SOURCE"}:
             if not p.is_dir():
                 raise ValueError("Missing internal runtime")
         elif not p.is_file():
@@ -89,7 +94,7 @@ def validate_bundle_root(bundle: Path, platform: str):
     return executable
 
 
-def readme(name, platform="Windows"):
+def readme(name, platform="Windows", public_windows=False):
     s = (ROOT / name).read_text(encoding="utf-8")
     en = name == "README.en.md"
     start = "### Other installation options" if en else "### Другие варианты установки"
@@ -104,6 +109,13 @@ def readme(name, platform="Windows"):
     if platform == "Linux":
         s += ("\n### Linux launch\n\nExtract the entire ZIP, then run `./BLAZAR-Portable` from its folder. If your extraction tool removed the executable bit, restore it with `chmod +x BLAZAR-Portable`. The wizard opens in a browser. See [the platform guide](docs/PORTABLE_BUNDLE.md) for requirements; Windows instructions elsewhere in this README apply to the separate Windows package.\n" if en else "\n### Запуск в Linux\n\nРаспакуй весь ZIP и запусти `./BLAZAR-Portable` из его папки. Если распаковщик сбросил право запуска, восстанови его командой `chmod +x BLAZAR-Portable`. Мастер откроется в браузере. Требования указаны в [инструкции по платформам](docs/PORTABLE_BUNDLE.md); шаги для Windows в этом README относятся к отдельной Windows-сборке.\n")
         s = s.replace("unsigned private Windows test", "unsigned private Linux test").replace("неподписанная закрытая Windows-сборка", "неподписанная закрытая Linux-сборка")
+    if public_windows:
+        s = s.replace("unsigned private Windows test", "unsigned public Windows alpha")
+        s = s.replace("неподписанная закрытая Windows-сборка", "неподписанная публичная Windows alpha")
+        s += ("\nRead BINARY_TERMS.txt and THIRD_PARTY_NOTICES.txt before running. "
+              "Keep the complete extracted directory together.\n" if en else
+              "\nПеред запуском прочитай BINARY_TERMS.txt и THIRD_PARTY_NOTICES.txt. "
+              "Сохраняй весь распакованный каталог вместе.\n")
     return s.encode("utf-8")
 
 
@@ -127,6 +139,7 @@ def document_links(relative, text, included, revision):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--public-windows", action="store_true")
     parser.add_argument("--platform", choices=("Windows", "Linux"), default="Windows")
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -138,7 +151,7 @@ def main():
         raise SystemExit("Expected exact source commit SHA")
     if out.exists() or not out.parent.is_dir():
         raise SystemExit("Use a new archive filename in an existing folder")
-    executable = validate_bundle_root(bundle, args.platform)
+    executable = validate_bundle_root(bundle, args.platform, public_windows=args.public_windows)
     exe = bundle / executable
     internal = bundle / "_internal"
     for notice in ("LICENSE", "NOTICE"):
@@ -173,12 +186,13 @@ def main():
                 raise ValueError(f"Unexpected private/config-like path: {rel}")
         entries[rel] = p
 
-    for rel in GUIDES:
+    guides = GUIDES + (("docs/RELEASE_R3.md", "docs/PORTABLE_INSTALLER.md", "docs/BUILD_FROM_SOURCE.md", "docs/THIRD_PARTY_NOTICES.md") if args.public_windows else ())
+    for rel in guides:
         p = ROOT / rel
         assert p.is_file() and not p.is_symlink()
         entries[rel] = p
-    entries["README.md"] = readme("README.md", args.platform)
-    entries["README.en.md"] = readme("README.en.md", args.platform)
+    entries["README.md"] = readme("README.md", args.platform, args.public_windows)
+    entries["README.en.md"] = readme("README.en.md", args.platform, args.public_windows)
     if args.platform == "Windows":
         launch = ("Распакуй весь архив. Открой START-HERE.html и дважды нажми BLAZAR-Portable.exe.\n"
                   "English: extract the entire ZIP, open START-HERE.en.html, then double-click BLAZAR-Portable.exe.\n")
@@ -186,7 +200,9 @@ def main():
         launch = ("Распакуй весь архив. Запусти ./BLAZAR-Portable из его папки. Если нужно: chmod +x BLAZAR-Portable.\n"
                   "English: extract the entire ZIP, run ./BLAZAR-Portable from its folder; restore executable permission if needed.\n"
                   "Linux requirements / Требования Linux: docs/PORTABLE_BUNDLE.md\n")
-    entries["START.txt"] = (f"BLAZAR Portable — {args.platform} x64, private test\n\n" + launch
+    edition = "public unsigned alpha" if args.public_windows else "private test"
+    entries["START.txt"] = (f"BLAZAR Portable — {args.platform} x64, {edition}\n\n" + launch
+        + ("\nRead BINARY_TERMS.txt / Прочитай BINARY_TERMS.txt before launch.\n" if args.public_windows else "")
         + "\nGitHub, Git и отдельный Python не нужны. Для облачных чатов требуется отдельное подключение.\n"
         + "No GitHub, Git or separate Python required for local use. Cloud chats require separate connectivity.\n"
         + "Храни приложение, _internal, LICENSE и NOTICE вместе. Keep the application, _internal, LICENSE and NOTICE together.\n"
@@ -202,7 +218,7 @@ def main():
     ).encode("utf-8")
     # Project guide links resolve in the ZIP or name the exact source revision.
     # Preserve all bundled third-party notices and runtime resources byte-for-byte.
-    for rel in ("README.md", "README.en.md", *(p for p in GUIDES if p.endswith(".md"))):
+    for rel in ("README.md", "README.en.md", *(p for p in guides if p.endswith(".md"))):
         data = entries[rel]
         value = data.read_text(encoding="utf-8") if isinstance(data, Path) else data.decode("utf-8")
         entries[rel] = document_links(rel, value, entries, args.source_revision).encode("utf-8")
@@ -216,7 +232,7 @@ def main():
         "chrome_connector": manifest["version"],
         "wizard_languages": ["ru", "en"],
         "platform": args.platform + " x64",
-        "edition": "private unsigned evaluation ZIP",
+        "edition": "public unsigned Windows alpha ZIP" if args.public_windows else "private unsigned evaluation ZIP",
         "source_revision": args.source_revision,
         "executable_sha256": sha(exe),
         "qr_sha256": QR_SHA,

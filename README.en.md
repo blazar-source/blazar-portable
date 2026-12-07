@@ -20,18 +20,19 @@ Features depend on enabled modules, installed software and your client. Chrome N
 
 ## Download and start
 
-**R3 — public source alpha (Windows x64, December 7, 2026).**
+**R3 — public Windows x64 alpha · Windows 10/11.** No separate Python, Git, terminal or VPS is required for local use.
 
-[Download source from the release](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3-source) · [Release details and acceptance](docs/RELEASE_R3.md).
+[**Download the Windows installer (EXE)**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-Setup-R3-Windows-x64.exe) · [**Standalone ZIP**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-R3-Windows-x64.zip) · [SHA-256 checksums](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/SHA256SUMS.txt) · [Release notes](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3)
 
-The R3 EXE and standalone ZIP have been tested locally, but are not yet publicly distributed: redistribution terms for bundled third-party DLLs and completeness of licensing notices still require review. Do not download unverified binaries from other sites. The GitHub release currently contains source code, not a ready-made installer.
+1. Download the EXE, verify its SHA-256, read and accept the binary terms, then run Setup under your ordinary user account. Launch BLAZAR from the Start menu.
+2. Select your language and Quick Start or the modules you need. Preview and save. For Chrome, follow the one-time extension enrollment.
+3. Copy the generated configuration into your compatible MCP client. For cloud ChatGPT follow the separate secure tunnel guide.
 
-**Two ways to start:**
+Or extract the entire standalone ZIP into a separate folder, read BINARY_TERMS.txt, and double-click BLAZAR-Portable.exe. Keep the entire folder together. It contains its own Python/MCP runtime.
 
-1. Install Python 3.11+ from its official source if needed. Download Source code (zip), extract into a separate directory, run **Start-BLAZAR-Portable.cmd**, read the plan and approve it. Choose Core and Diagnostics for a basic setup.
-2. [Copy the AI-agent installation prompt](docs/INSTALL_WITH_AI.en.md). Your agent checks the OS, prepares the isolated environment and guides you through the wizard and local MCP setup. Keys and UAC remain under your control.
+[**Install with an AI agent — copy this prompt**](docs/INSTALL_WITH_AI.en.md) · [Manual quick start](docs/QUICK_START.en.md) · [Installer / Repair / Uninstall](docs/PORTABLE_INSTALLER.md)
 
-[Source bootstrap guide](docs/PORTABLE_BOOTSTRAP.md) · [Developer EXE build guide](docs/BUILD_FROM_SOURCE.md) · [Installer guide for reviewed binaries](docs/PORTABLE_INSTALLER.md).
+This is an unsigned alpha, not a production or cloud service guarantee. Review [binary terms](BINARY_TERMS.txt) and [third-party notices](docs/THIRD_PARTY_NOTICES.md). Do not disable OS security protections.
 
 ### What's new in R3
 
@@ -79,6 +80,6 @@ If BLAZAR saves you time, voluntary support helps its development. Donations are
 
 - Windows: [source bootstrap](docs/PORTABLE_BOOTSTRAP.md) or [developer build](docs/BUILD_FROM_SOURCE.md).
 - Ubuntu x64: [source bootstrap](docs/PORTABLE_BOOTSTRAP.md); separate R3 platform acceptance remains pending.
-- Private verified binary candidates are not public release assets.
+- For developers: [build from source](docs/BUILD_FROM_SOURCE.md).
 
 [Architecture](docs/ARCHITECTURE.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)

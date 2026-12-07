@@ -5,6 +5,7 @@
 Unicode true
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
+!include "FileFunc.nsh"
 
 !ifndef PROJECT_ROOT
   !error "Pass /DPROJECT_ROOT=<absolute checkout path> to makensis"
@@ -30,16 +31,28 @@ Name "BLAZAR MCP Bridge Portable ${PRODUCT_VERSION}"
 OutFile "${PROJECT_ROOT}\dist\${OUTPUT_FILENAME}"
 InstallDir "$LOCALAPPDATA\Programs\${APP_FOLDER}"
 RequestExecutionLevel user
-SetCompressor /SOLID lzma
+!ifdef BLAZAR_PUBLIC_BINARY
+  SetCompressor /SOLID zlib
+!else
+  SetCompressor /SOLID lzma
+!endif
 ; Do not allow Ignore/Retry to produce a falsely successful partial update.
 SetOverwrite try
 ShowInstDetails show
 ShowUninstDetails show
-BrandingText "BLAZAR Portable · private alpha · local Core only"
+!ifdef BLAZAR_PUBLIC_BINARY
+  BrandingText "BLAZAR Portable R3 · unsigned alpha"
+!else
+  BrandingText "BLAZAR Portable · private alpha · local Core only"
+!endif
 
 VIProductVersion "0.1.0.5"
 VIAddVersionKey "ProductName" "BLAZAR MCP Bridge Portable"
-VIAddVersionKey "FileDescription" "Private unsigned per-user Core installer"
+!ifdef BLAZAR_PUBLIC_BINARY
+  VIAddVersionKey "FileDescription" "BLAZAR Portable R3 unsigned per-user installer"
+!else
+  VIAddVersionKey "FileDescription" "Private unsigned per-user Core installer"
+!endif
 VIAddVersionKey "ProductVersion" "${PRODUCT_VERSION}"
 VIAddVersionKey "FileVersion" "0.1.0.5"
 VIAddVersionKey "LegalCopyright" "Copyright (c) BLAZAR"
@@ -48,6 +61,9 @@ VIAddVersionKey "LegalCopyright" "Copyright (c) BLAZAR"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\BLAZAR-Portable.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Запустить мастер настройки BLAZAR"
 !insertmacro MUI_PAGE_WELCOME
+!ifdef BLAZAR_PUBLIC_BINARY
+  !insertmacro MUI_PAGE_LICENSE "${PROJECT_ROOT}\dist\BLAZAR-Portable\BINARY_TERMS.txt"
+!endif
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_WELCOME
@@ -134,6 +150,20 @@ blazar_owner_ok:
 !macroend
 
 Function .onInit
+  !ifdef BLAZAR_PUBLIC_BINARY
+    ; A silent installation must carry explicit agreement. Interactive setup
+    ; displays the license page; cancellation does not mutate the payload.
+    IfSilent 0 public_terms_ok
+    ${GetParameters} $R0
+    ClearErrors
+    ${GetOptions} $R0 "/ACCEPTTERMS=" $R1
+    IfErrors public_terms_required
+    StrCmp $R1 "1" public_terms_ok public_terms_required
+public_terms_required:
+    SetErrorLevel 12
+    Abort "Read BINARY_TERMS.txt and explicitly accept with /ACCEPTTERMS=1 before silent setup."
+public_terms_ok:
+  !endif
   SetShellVarContext current
   !insertmacro CLAIM_INSTALLER
   StrCpy $UpgradePrepared 0

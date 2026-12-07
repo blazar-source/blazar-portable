@@ -20,18 +20,19 @@ BLAZAR соединяет совместимый MCP-клиент с твоим 
 
 ## Скачать и начать
 
-**R3 — публичная alpha исходного кода (Windows x64, 7 декабря 2026 г.).**
+**R3 — публичная alpha для Windows 10/11 x64.** Для локального запуска не нужны отдельный Python, Git, терминал или VPS.
 
-[Скачать исходники на странице релиза](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3-source) · [Что изменилось и что проверено](docs/RELEASE_R3.md).
+[**Скачать установщик Windows (EXE)**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-Setup-R3-Windows-x64.exe) · [**Автономный ZIP**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-R3-Windows-x64.zip) · [Контрольные суммы SHA-256](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/SHA256SUMS.txt) · [Описание релиза](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3)
 
-Готовые BLAZAR-Portable.exe, установщик EXE и автономный ZIP R3 проверены локально, но пока не распространяются публично: завершается отдельная проверка условий перераспространения сторонних DLL и лицензионных уведомлений. Не скачивай неподтверждённые сборки с других сайтов. В GitHub сейчас доступен исходный код, а не установщик.
+1. Скачай EXE, проверь SHA-256, прочитай и прими условия бинарной сборки. Запусти обычный установщик от своего пользователя и открой BLAZAR из меню «Пуск».
+2. Выбери язык, «Быстрый старт» или нужные модули. Проверь и сохрани настройки. Для Chrome выполни одноразовое подключение расширения.
+3. Перенеси подготовленные настройки в совместимый MCP-клиент. Для облачного ChatGPT используй отдельную инструкцию защищённого туннеля.
 
-**Два способа начать:**
+Либо полностью распакуй автономный ZIP в отдельную папку, прочитай BINARY_TERMS.txt и дважды нажми BLAZAR-Portable.exe. Сохраняй весь каталог вместе. Python и MCP уже внутри.
 
-1. Установи Python 3.11+ из официального источника, если его нет. Скачай Source code (zip) из релиза, распакуй в отдельную папку, запусти **Start-BLAZAR-Portable.cmd**, прочитай план и подтверди установку. Для базового сценария выбери Core и Diagnostics.
-2. [Скопируй промпт для ИИ-агента](docs/INSTALL_WITH_AI.md). Агент проверит ОС, подготовит изолированное окружение, проведёт по мастеру и поможет подключить локальный MCP-клиент. Ключи и UAC остаются под твоим контролем.
+[**Установить с помощью ИИ — готовый промпт**](docs/INSTALL_WITH_AI.md) · [Быстрый старт](docs/QUICK_START.md) · [Установка, Repair и удаление](docs/PORTABLE_INSTALLER.md)
 
-[Подробная инструкция из исходников](docs/PORTABLE_BOOTSTRAP.md) · [Сборка EXE разработчиком](docs/BUILD_FROM_SOURCE.md) · [Инструкция для готового установщика](docs/PORTABLE_INSTALLER.md).
+Это неподписанная alpha, а не гарантия промышленной или облачной готовности. Прочитай [условия бинарной сборки](BINARY_TERMS.txt) и [лицензии сторонних компонентов](docs/THIRD_PARTY_NOTICES.md). Не отключай средства защиты ОС.
 
 ### Что нового в R3
 
@@ -77,8 +78,8 @@ BLAZAR соединяет совместимый MCP-клиент с твоим 
 
 ### Другие варианты установки
 
-- Windows: [запуск из исходников](docs/PORTABLE_BOOTSTRAP.md) или [самостоятельная сборка](docs/BUILD_FROM_SOURCE.md).
+- Windows: [запуск из исходников через Start-BLAZAR-Portable.cmd](docs/PORTABLE_BOOTSTRAP.md) или [самостоятельная сборка](docs/BUILD_FROM_SOURCE.md).
 - Ubuntu x64: [запуск из исходников](docs/PORTABLE_BOOTSTRAP.md); локальная приёмка текущего R3 отдельно не выполнена.
-- Проверенные закрытые бинарные пакеты не являются публичными релизами.
+- Для разработчиков: [самостоятельная сборка](docs/BUILD_FROM_SOURCE.md).
 
 [Архитектура](docs/ARCHITECTURE.md) · [Безопасность](SECURITY.md) · [Что изменилось](CHANGELOG.md) · [Дорожная карта](docs/ROADMAP.md)

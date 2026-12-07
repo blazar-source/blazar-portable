@@ -1,0 +1,51 @@
+BLAZAR Portable R3 — binary distribution terms / Условия бинарной сборки
+
+Read before installing, running or redistributing this binary package.
+By accepting in Setup, or by using the standalone binary ZIP after reading
+these terms, you agree to these terms. If you do not agree, do not install,
+run or redistribute the binary package.
+
+BLAZAR-authored code is licensed under the PolyForm Noncommercial License
+1.0.0. The complete LICENSE and NOTICE accompany the program. Commercial
+use outside its permitted purposes requires separate written permission.
+Each third-party component remains subject to its own license; nothing
+here restricts the independent rights granted by an upstream license.
+
+The Windows package includes Microsoft Distributable Code from the
+unmodified CPython Windows runtime. With respect to that Microsoft code
+only, you agree to preserve copyright, trademark and patent notices; to
+use and distribute it only with permitted Microsoft operating systems,
+runtime technologies or application platforms; not to imply Microsoft
+endorsement; not to include it in malicious, deceptive or unlawful
+programs; and not to distribute it separately or under terms requiring
+its proprietary source to be disclosed or modified. If you redistribute
+it with the application, retain the original notices and require your
+distributors and external end users to agree to terms protecting that
+code at least as much as the applicable Microsoft requirements. Do not
+remove or circumvent its technical protections; restrictions are subject
+to rights expressly granted by applicable law. Microsoft does not
+provide support or warranties for BLAZAR. The CPython license and
+additional Windows binary conditions, full third-party notices and
+component inventory accompany the program. Applicable Microsoft terms:
+https://visualstudio.microsoft.com/license-terms/vs2022-cruntime/
+https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files
+
+The alpha is supplied as-is, to the maximum extent allowed by applicable
+law, without a guarantee of fitness, uptime or compatibility. Use only
+authorized devices, accounts and data. Do not disable OS security.
+The package is unsigned; verify its published SHA-256 before use.
+The current R3 local workflow is tested; cloud and other client acceptance
+are separate and not established. The BLAZAR license and upstream terms
+remain authoritative for their respective components.
+
+RU: Перед установкой, запуском или распространением бинарной сборки
+прочитай эти условия. Подтверждение в установщике или использование ZIP
+после ознакомления означает согласие. Если не согласен, не запускай и не
+распространяй сборку. Собственный код BLAZAR распространяется на условиях
+PolyForm Noncommercial 1.0.0 (LICENSE, NOTICE). Сторонние лицензии
+действуют отдельно. Не изменяй уведомления Microsoft и не распространяй
+его код отдельно от разрешенного приложения, не заявляй о поддержке
+Microsoft, не используй его в вредоносных или незаконных программах.
+При дальнейшем распространении сохраняй уведомления и условия Microsoft.
+Все оригинальные уведомления: THIRD_PARTY_NOTICES.txt. Сборка alpha
+неподписанная; проверь SHA-256 и не отключай защиту ОС.

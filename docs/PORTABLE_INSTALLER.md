@@ -1,15 +1,13 @@
 # Windows installer / Установщик Windows — R3
 
-The tested R3 Windows x64 NSIS package is a private unsigned candidate, not
-a public downloadable asset. If you have an authorized exact reviewed copy,
-follow the instructions below. Public source users can use the
+The R3 Windows x64 NSIS package is an unsigned public alpha. Download the [EXE](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-Setup-R3-Windows-x64.exe) and verify [SHA-256](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/SHA256SUMS.txt). For source users see the
 [source bootstrap](PORTABLE_BOOTSTRAP.md) or [developer build](BUILD_FROM_SOURCE.md).
 
 ## Install
 
 1. Verify the installer SHA-256 and signature when supplied. Do not bypass
    Windows protections for an unsigned package.
-2. Run the installer as the current user. It installs to the fixed product
+2. Run the installer as the current user and accept the binary terms. Silent /S requires /ACCEPTTERMS=1 only after the user has explicitly agreed. It installs to the fixed product
    folder in LocalAppData, not system-wide. Open BLAZAR from the Start menu.
 3. Choose RU/EN and the required modules, preview and save settings. For local
    stdio copy the generated configuration to a compatible MCP client.
@@ -39,7 +37,7 @@ not recursively delete a foreign folder.
 
 ## Русский
 
-Проверь происхождение и SHA-256 полученного установщика. Запусти его под
+Скачай EXE с официальной страницы R3, проверь SHA-256, прочитай условия бинарной сборки. Запусти его под
 своей учётной записью, открой BLAZAR, выбери нужные функции и подключи
 локальный MCP. Перед обновлением или Repair закрой мастер и активное
 подключение этого экземпляра. У R3 штатное автоподключение сохраняется

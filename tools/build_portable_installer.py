@@ -104,6 +104,7 @@ def find_compiler() -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--ci-fault-build", action="store_true", help="CI-only deliberately broken installer; never distribute")
+    parser.add_argument("--public-windows", action="store_true")
     args = parser.parse_args()
     if os.name != "nt":
         raise SystemExit("Windows installer must be built on Windows x64")
@@ -116,7 +117,7 @@ def main() -> int:
         from .build_pilot_zip import validate_bundle_root
     else:
         from build_pilot_zip import validate_bundle_root
-    validate_bundle_root(BUNDLE, "Windows")
+    validate_bundle_root(BUNDLE, "Windows", public_windows=args.public_windows)
     count, folders = generate_manifest()
     print(f"NSIS exact-file manifest: {count} files; {folders} directories")
     compiler = find_compiler()
@@ -124,6 +125,8 @@ def main() -> int:
     # Keep Cyrillic literals intact on English as well as Russian runners.
     command = [str(compiler), "/INPUTCHARSET", "UTF8", "/V2", f"/DPROJECT_ROOT={ROOT}",
                f"/DPRODUCT_VERSION={version}"]
+    if args.public_windows:
+        command.append("/DBLAZAR_PUBLIC_BINARY")
     if args.ci_fault_build:
         command.extend([
             "/DBLAZAR_CI_ABORT_AFTER_TEN_FILES",
