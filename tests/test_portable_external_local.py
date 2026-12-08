@@ -64,6 +64,9 @@ class LocalManagerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.manager.refresh(c.id),1)
         self.assertFalse((await self.manager.call("ext_fixture__echo",{"value":"new"})).isError)
         self.manager.remove(c.id)
+        # A pooled STDIO child is closed asynchronously; await it before the
+        # temporary working directory is removed.
+        await self.manager.close_all()
         self.assertEqual(self.registry.list(),())
         self.assertFalse(self.vault.data)
 

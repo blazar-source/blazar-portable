@@ -1,4 +1,4 @@
-# Быстрый старт — BLAZAR Portable R3
+# Быстрый старт — BLAZAR Portable R4
 
 [English](QUICK_START.en.md) · [Установка с ИИ-агентом](INSTALL_WITH_AI.md)
 
@@ -6,7 +6,7 @@
 
 ## 1. Скачай и установи
 
-Скачай [EXE-установщик](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-Setup-R3-Windows-x64.exe) (рекомендуется) или [автономный ZIP](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-R3-Windows-x64.zip). Сверь SHA-256 с [SHA256SUMS.txt](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/SHA256SUMS.txt) на [странице релиза](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3). Прочитай условия и уведомления. Это неподписанная alpha; не отключай защиту ОС.
+Скачай [EXE-установщик](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-Setup-R4-Windows-x64.exe) (рекомендуется) или [автономный ZIP](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-R4-Windows-x64.zip). Сверь SHA-256 с [SHA256SUMS.txt](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/SHA256SUMS.txt) на [странице релиза](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.6-r4). Прочитай условия и уведомления. Это неподписанная alpha; не отключай защиту ОС.
 
 Запусти установщик под обычной учётной записью, прими условия и открой BLAZAR из меню «Пуск». Для ZIP распакуй весь каталог и запусти BLAZAR-Portable.exe, оставив _internal и все остальные файлы рядом.
 
@@ -27,3 +27,7 @@
 Закрой только мастер и активное MCP-подключение этого экземпляра. Используй проверенный установщик или Repair из меню «Пуск». R3 автоматически приостанавливает и восстанавливает проверенную штатную задачу Recovery. Настройки и ключ сохраняются. При прерывании повтори тем же установщиком; не удаляй журнал вручную. Удаление сохраняет профиль и ключ. [Подробнее](PORTABLE_INSTALLER.md).
 
 [Внешние MCP](EXTERNAL_MCP_MANAGER.md) · [Безопасность](../SECURITY.md) · [Статус R3](RELEASE_R3.md) · [Запуск из исходников](PORTABLE_BOOTSTRAP.md)
+
+## Дополнительно: Computer Use
+
+После сохранения базовых настроек открой «Внешние MCP» и подготовь Computer Use. [Инструкция RU/EN](COMPUTER_USE_R4.md). При первой подготовке нужен интернет, отдельная ручная установка Python не нужна.

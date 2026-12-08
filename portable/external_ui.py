@@ -18,8 +18,9 @@ def state(config):
     except (ValueError,OSError):
         return {"configured":False,"connections":[],"vault":external_backend()}
     m=open_manager(config)
+    from .computer_use_setup import supported
     return {"configured":True,"connections":m.status() if m else [],
-            "vault":external_backend()}
+            "vault":external_backend(),"computer_use_available":supported()}
 
 
 def _prompt():
@@ -35,6 +36,13 @@ def dispatch(config,action,payload,*,prompt=None,opener=None):
         return {"ok":True,**asyncio.run(discover_offer(payload["endpoint"]))}
     if payload.get("confirm")!=action:
         raise ValueError("Explicit local action required")
+    if action=="prepare-computer-use":
+        if set(payload)!={"confirm"}:
+            raise ValueError("Invalid Computer Use preparation")
+        from .computer_use_setup import prepare
+        # The owner must use the ordinary Add MCP and Publish actions.
+        # Preparing a runtime does not grant GUI access or expose new tools.
+        return {"ok":True,"descriptor":prepare(config)}
     if action=="add-stdio":
         if set(payload)!={"confirm","alias","program","argv","cwd","review_files","env_names"}:
             raise ValueError("Invalid STDIO enrollment")

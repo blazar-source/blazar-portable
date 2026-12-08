@@ -121,3 +121,18 @@ separation and actual requester-tree termination after one upstream
 submission. Recovered receipt stays unknown and no second provider call.
 Personal source relay updated for only the three exact new tool names.
 This is not a new frozen build or activation of the existing Personal stage.
+
+## Постоянные STDIO-сессии и Computer Use (R4)
+
+Локальный MCP сохраняет процесс между последовательными вызовами. Это
+позволяет использовать идентификаторы элементов UI Automation из Snapshot
+в следующем Click/Type. По завершении/отключении или после простоя сессия
+закрывается; при неопределённом результате запрос не выполняется повторно.
+После переподключения получи новый Snapshot, старые идентификаторы недействительны.
+HTTP-подключения сохраняют прежнее поведение.
+
+В существующем мастере «Внешние MCP» есть подготовка CursorTouch Windows-MCP
+0.9.1: закреплённые Python и зависимости автоматически скачиваются при первом
+включении. Подготовка не выдаёт доступа к рабочему столу. Владелец явно
+добавляет подготовленное подключение и публикует инструменты. Подробнее:
+[Computer Use R4 / RU/EN](COMPUTER_USE_R4.md).

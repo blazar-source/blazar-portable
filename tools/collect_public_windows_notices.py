@@ -89,6 +89,7 @@ def main():
   inventory.append({"component":"Playwright Core 1.64.1","notices":notices})
  nsis=args.nsis_copying.resolve(strict=True)
  inventory.append({"component":"NSIS 3.13 (zlib compressor, stock installer components)","notices":[addfile("NSIS 3.13",nsis,"https://nsis.sourceforge.io/License")]})
+ inventory.append({"component":"CursorTouch Windows-MCP 0.9.1 (optional downloaded component)","notices":[addfile("CursorTouch Windows-MCP 0.9.1",BUNDLE/"_internal/portable/computer_use_payload/Windows-MCP-LICENSE.txt","https://github.com/CursorTouch/Windows-MCP/tree/v0.9.1")]})
  crates=json.loads((CACHE/"rust-license-inventory.json").read_text(encoding="utf-8"))
  assert len(crates)==117
  for c in crates:
@@ -113,7 +114,7 @@ def main():
  shutil.copyfile(src,source_folder/src.name)
  # Public scope and notices; conservative Rust lock inventory includes
  # build/dev/other-platform entries and does not assert all are linked.
- intro="""BLAZAR Portable R3 — THIRD PARTY NOTICES
+ intro="""BLAZAR Portable R4 — THIRD PARTY NOTICES
 BLAZAR-authored code: PolyForm Noncommercial License 1.0.0 (LICENSE, NOTICE).
 Third-party components retain their own licenses. The BLAZAR license
 does not restrict rights granted by those licenses.
@@ -136,6 +137,6 @@ https://github.com/certifi/python-certifi
 License inventory: THIRD_PARTY_COMPONENTS.json.
 """
  (BUNDLE/"THIRD_PARTY_NOTICES.txt").write_text(intro+"".join(sections),encoding="utf-8",newline="\n")
- (BUNDLE/"THIRD_PARTY_COMPONENTS.json").write_text(json.dumps({"scope":"Windows x64 R3; conservative build and Cargo.lock notice inventory","cpython_original_binary_hashes":orig,"certifi_source":{"file":src.name,"sha256":sha(src.read_bytes())},"components":inventory},indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+ (BUNDLE/"THIRD_PARTY_COMPONENTS.json").write_text(json.dumps({"scope":"Windows x64 R4; conservative build and Cargo.lock notice inventory","cpython_original_binary_hashes":orig,"certifi_source":{"file":src.name,"sha256":sha(src.read_bytes())},"components":inventory},indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
  print("PUBLIC_NOTICE_COLLECTION_PASS",len(inventory),"sections",len(sections),"bytes",(BUNDLE/"THIRD_PARTY_NOTICES.txt").stat().st_size)
 if __name__=="__main__":main()

@@ -20,9 +20,9 @@ Features depend on enabled modules, installed software and your client. Chrome N
 
 ## Download and start
 
-**R3 — public Windows x64 alpha · Windows 10/11.** No separate Python, Git, terminal or VPS is required for local use.
+**R4 — public Windows x64 alpha · Windows 10/11.** No separate Python, Git, terminal or VPS is required for local use.
 
-[**Download the Windows installer (EXE)**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-Setup-R3-Windows-x64.exe) · [**Standalone ZIP**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-R3-Windows-x64.zip) · [SHA-256 checksums](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/SHA256SUMS.txt) · [Release notes](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3)
+[**Download the Windows installer (EXE)**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-Setup-R4-Windows-x64.exe) · [**Standalone ZIP**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-R4-Windows-x64.zip) · [SHA-256 checksums](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/SHA256SUMS.txt) · [Release notes](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.6-r4)
 
 1. Download the EXE, verify its SHA-256, read and accept the binary terms, then run Setup under your ordinary user account. Launch BLAZAR from the Start menu.
 2. Select your language and Quick Start or the modules you need. Preview and save. For Chrome, follow the one-time extension enrollment.
@@ -34,14 +34,14 @@ Or extract the entire standalone ZIP into a separate folder, read BINARY_TERMS.t
 
 This is an unsigned alpha, not a production or cloud service guarantee. Review [binary terms](BINARY_TERMS.txt) and [third-party notices](docs/THIRD_PARTY_NOTICES.md). Do not disable OS security protections.
 
-### What's new in R3
+### What's new in R4
 
 - Unified current-user installer and RU/EN wizard.
 - Automatic pause and restoration of the verified default Windows Recovery task during upgrade, preserving settings and the DPAPI key.
 - Fail-closed busy-file preflight and retry recovery after an interrupted installation.
 - Chrome Native 0.3.8, external MCP manager and next-step guidance.
 
-**Tests:** 420 Windows tests: 391 passed, 29 platform or opt-in skips, zero failures or errors. Real installer upgrade with active Recovery, repair, uninstall and reinstall passed in a disposable Windows Sandbox; an existing local test profile was upgraded successfully. [Acceptance and limits](docs/RELEASE_R3.md).
+**R3 baseline tests:** 420 Windows tests: 391 passed, 29 platform or opt-in skips, zero failures or errors. Real installer upgrade with active Recovery, repair, uninstall and reinstall passed in a disposable Windows Sandbox; an existing local test profile was upgraded successfully. [Acceptance and limits](docs/RELEASE_R3.md).
 
 ### Ask your assistant to do real work
 
@@ -55,6 +55,11 @@ This is an unsigned alpha, not a production or cloud service guarantee. Review [
 | “Connect an MCP service” | External MCP Manager |
 
 Specialized modules may require additional software and configuration. Telegram and Hyper-V are not ready. Linux and other MCP clients have not received new independent R3 acceptance.
+
+
+### Computer Use — new in R4
+
+Full Windows desktop control with CursorTouch Windows-MCP 0.9.1: screenshots, UI Automation, mouse, keyboard, windows and applications. Persistent local STDIO sessions retain the UI Automation element IDs between calls. After saving a base profile, open **External MCP → Prepare Computer Use**, then explicitly add and publish the prepared connection. Python and pinned dependencies are installed automatically on first preparation (internet required). No extra server or tunnel; the existing attended-window module is preserved for existing profiles. [RU/EN setup and scope](docs/COMPUTER_USE_R4.md).
 
 ### Connect your AI
 

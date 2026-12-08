@@ -66,7 +66,7 @@ def validate_bundle_root(bundle: Path, platform: str, *, public_windows=False):
         expected |= {"BLAZAR-Portable-Recovery.exe", "portable-recovery-package.json"}
     if public_windows:
         if platform != "Windows":
-            raise ValueError("Public R3 package is Windows only")
+            raise ValueError("Public Windows package is Windows only")
         expected |= {"BINARY_TERMS.txt", "THIRD_PARTY_NOTICES.txt",
                      "THIRD_PARTY_COMPONENTS.json", "THIRD_PARTY_SOURCE"}
     if bundle.is_symlink() or {p.name for p in bundle.iterdir()} != expected:
@@ -186,7 +186,7 @@ def main():
                 raise ValueError(f"Unexpected private/config-like path: {rel}")
         entries[rel] = p
 
-    guides = GUIDES + (("docs/RELEASE_R3.md", "docs/PORTABLE_INSTALLER.md", "docs/BUILD_FROM_SOURCE.md", "docs/THIRD_PARTY_NOTICES.md") if args.public_windows else ())
+    guides = GUIDES + (("docs/RELEASE_R3.md", "docs/RELEASE_R4.md", "docs/COMPUTER_USE_R4.md", "docs/PORTABLE_INSTALLER.md", "docs/BUILD_FROM_SOURCE.md", "docs/THIRD_PARTY_NOTICES.md") if args.public_windows else ())
     for rel in guides:
         p = ROOT / rel
         assert p.is_file() and not p.is_symlink()

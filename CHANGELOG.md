@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.6 R4 — 2026-12-08 — Computer Use
+
+- Persistent local STDIO sessions retain state between calls, with bounded lifecycle and no replay after uncertain operations.
+- Optional Windows-MCP 0.9.1 preparation in the existing External MCP wizard. Pinned dependencies and Python 3.14.6 are downloaded at first preparation; no manual Python install.
+- Explicit owner enrollment and publication; upstream desktop control safeguards retained.
+- Earlier R3 remains downloadable; public R4 is a separately built unsigned alpha.
+
 ## 0.1.0-alpha.5 R3 — 2026-12-07 — public Windows alpha
 
 - Integrated bilingual Plug & Play wizard and copyable AI-assisted setup guides.

@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   const $ = id => document.getElementById(id);
-  let csrf = "", busy = false, configured = false, discovered = false, offerUrl = "", flows = {}, polling = false;
+  let csrf = "", busy = false, configured = false, discovered = false, offerUrl = "", flows = {}, polling = false, cuAvailable = false, cuEnrolled = false;
   const fields = ["ext-transport","ext-program","ext-argv","ext-cwd","ext-review-files","ext-env-names","ext-alias","ext-url","ext-auth","ext-header","ext-discover","ext-add","ext-issuer","ext-prm","ext-asm","ext-scopes","ext-port"];
   const messages = {
     LOCKED:"Подключение занято. Дождись завершения текущего действия и обнови состояние.",
@@ -36,6 +36,9 @@
     fields.forEach(id=>$(id).disabled=busy||!configured);
     $("ext-add").disabled=busy||!configured||(oauth&&!discovered);
     $("external-list").querySelectorAll("button,input,select").forEach(el=>el.disabled=busy);
+    $("computer-use-setup").classList.toggle("hidden",!cuAvailable);
+    $("cu-prepare").disabled=busy||!configured||cuEnrolled;
+    $("cu-status").textContent=cuEnrolled?"Подключение cu уже существует; управляй им ниже. / Manage the existing cu connection below.":"";
   }
   function elem(tag,text,cls) {
     const el=document.createElement(tag); if(text!==undefined)el.textContent=text;
@@ -117,7 +120,9 @@
   async function load() {
     const response=await fetch("/api/external/state",{credentials:"same-origin",cache:"no-store"});
     const state=await response.json();if(!response.ok)throw new Error(state.error||"Не удалось прочитать подключения");
-    csrf=state.csrf;configured=state.configured;flows=state.flows||{};render(state.connections);
+    csrf=state.csrf;configured=state.configured;flows=state.flows||{};
+    cuAvailable=!!state.computer_use_available;cuEnrolled=state.connections.some(c=>c.alias==="cu");
+    render(state.connections);
     if(Object.values(flows).some(f=>["starting","browser","cancelling"].includes(f.state)))schedulePoll();
     return !configured?"Сначала сохрани настройки Portable.":!state.vault?"Хранилище OAuth/ключей недоступно. MCP без авторизации доступны.":"Хранилище: "+state.vault+".";
   }
@@ -146,6 +151,21 @@
     $("ext-details").classList.remove("hidden");discovered=true;offerUrl=url;
     return "OAuth обнаружен. Проверь разрешения и нажми «Добавить MCP».";
   },"Проверяю OAuth…"));
+  $("cu-prepare").addEventListener("click",()=>perform(async()=>{
+    if(!window.confirm("Скачать и подготовить Computer Use 0.9.1 в папке этого профиля? Доступ к рабочему столу пока не предоставляется. / Prepare the pinned component for this profile? No desktop access is granted yet."))return null;
+    const r=await api("prepare-computer-use",{confirm:"prepare-computer-use"});
+    const d=r.descriptor;
+    $("ext-transport").value="stdio";
+    $("ext-alias").value=d.alias;
+    $("ext-program").value=d.program;
+    $("ext-argv").value=JSON.stringify(d.argv);
+    $("ext-cwd").value=d.cwd;
+    $("ext-review-files").value=d.review_files.join("\n");
+    $("ext-env-names").value="";
+    sync();
+    $("ext-add").scrollIntoView({block:"center"});
+    return "Computer Use подготовлен. Нажми «Добавить MCP», затем «Обновить и опубликовать инструменты». / Prepared. Add MCP, then refresh and publish its tools.";
+  },"Скачиваю и проверяю закреплённые зависимости / Preparing pinned dependencies…"));
   $("ext-add").addEventListener("click",()=>perform(async()=>{
     if($("ext-transport").value==="stdio"){
       const argv=JSON.parse($("ext-argv").value);

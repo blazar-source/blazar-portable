@@ -5,6 +5,7 @@ Only a locally published catalog is exposed to already authenticated operators.
 """
 from __future__ import annotations
 
+import asyncio
 from dataclasses import asdict
 import json
 import hashlib
@@ -27,6 +28,7 @@ from installers.safe_files import (
 )
 from .external_connections import NativeVault, Registry, VaultError, save_static
 from .external_mcp import endpoint_url, public_tool_name
+from .external_stdio import DEFAULT_CALL_TIMEOUT, PersistentStdioClient
 from .external_oauth import OAuthManager, OAuthError, _same_origin, _url
 from .settings import read
 from .external_skill import SkillBundle
@@ -123,6 +125,12 @@ class Manager:
         self.registry=registry
         self.vault=vault
         self.oauth=OAuthManager(registry,vault)
+        # STDIO children are long-lived: one pooled session per connection.
+        # HTTP connections keep a fresh session per call (no pooling).
+        self._stdio_clients: dict[str,object] = {}
+        self._stdio_locks: dict[str,asyncio.Lock] = {}
+        self._stdio_closing: list[object] = []
+        self._stdio_loop = None
 
     def _catalog_binding(self,c):
         binding=self.registry.binding(c)
@@ -195,6 +203,7 @@ class Manager:
         return result
 
     async def call(self,name,args,*,receipt=None):
+        await self._reap_stdio_sessions()
         try:
             published=self.list_published()
         except Exception:
@@ -203,6 +212,8 @@ class Manager:
             return error_result("EXTERNAL_TOOL_NOT_PUBLISHED")
         c,tool=published[name]
         try:
+            if c.transport=="stdio":
+                return await self._call_stdio(c,tool,name,args,receipt)
             async with self.oauth.session(c.id) as session:
                 if self.registry.get(c.id)!=c:
                     return error_result("EXTERNAL_CONNECTION_CHANGED")
@@ -231,6 +242,110 @@ class Manager:
             # Never include raw provider errors, signed URLs or secrets in a
             # local exception. An uncertain upstream call must not be replayed.
             return error_result("EXTERNAL_CALL_FAILED_OR_UNCERTAIN")
+
+    def _stdio_lock(self,identity):
+        loop=asyncio.get_running_loop()
+        if self._stdio_loop is not loop:
+            # A Manager reused from a different event loop cannot share locks.
+            self._stdio_loop=loop
+            self._stdio_locks.clear()
+        lock=self._stdio_locks.get(identity)
+        if lock is None:
+            lock=asyncio.Lock()
+            self._stdio_locks[identity]=lock
+        return lock
+
+    async def _call_stdio(self,c,tool,name,args,receipt):
+        # One in-process call at a time per connection, so concurrent tool
+        # invocations wait for the pool instead of racing the lease.
+        async with self._stdio_lock(c.id):
+            with self.registry.lease(c.id):
+                current=self.registry.get(c.id)
+                if current!=c or not current.enabled:
+                    await self._close_stdio(c.id)
+                    return error_result("EXTERNAL_CONNECTION_CHANGED")
+                from .external_local import environment,verify_launch
+                try:
+                    program,argv,cwd=verify_launch(current)
+                    env=environment(self.registry,current,self.vault)
+                except Exception:
+                    # The launch identity may now differ from any live child.
+                    await self._close_stdio(c.id)
+                    raise
+                client=await self._stdio_client_for(current,program,argv,cwd,env)
+                # The catalog is listed on every call, so an upstream schema
+                # change cannot reach a stale published tool.
+                live=await client.refresh()
+                live_tool=live.get(name)
+                if live_tool is None or live_tool.model_dump()!=tool.model_dump():
+                    return error_result("EXTERNAL_CATALOG_CHANGED_REFRESH_REQUIRED")
+                if not Draft202012Validator(tool.inputSchema,registry=SchemaRegistry()).is_valid(args):
+                    return error_result("EXTERNAL_TOOL_ARGUMENTS_INVALID")
+                if receipt is not None:
+                    receipt.before_dispatch(c,tool,self._catalog_binding(c))
+                result=await client.call_tool(tool.name,args)
+                if receipt is not None:
+                    receipt.response(result)
+                return result
+
+    async def _stdio_client_for(self,connection,program,argv,cwd,env):
+        client=self._stdio_clients.get(connection.id)
+        if client is not None and (client.closed or client.connection!=connection
+                                   or client.environment!=dict(env)):
+            self._stdio_clients.pop(connection.id,None)
+            await self._close_client(client)
+            client=None
+        if client is None:
+            client=PersistentStdioClient(connection.alias,program,argv,
+                                         env=env,cwd=cwd,timeout=DEFAULT_CALL_TIMEOUT)
+            client.connection=connection
+            client.environment=dict(env)
+            self._stdio_clients[connection.id]=client
+        return client
+
+    async def _close_client(self,client):
+        try:
+            loop=asyncio.get_running_loop()
+        except RuntimeError:
+            loop=None
+        if loop is not None and client.loop is loop:
+            await client.aclose()
+        else:
+            client.request_close()
+
+    async def _close_stdio(self,identity):
+        client=self._stdio_clients.pop(identity,None)
+        if client is not None:
+            await self._close_client(client)
+
+    async def _reap_stdio_sessions(self):
+        # A disabled, changed or removed connection must lose its child on the
+        # next manager call; an idle pool is never trusted across a change.
+        for identity,client in list(self._stdio_clients.items()):
+            try:
+                current=self.registry.get(identity)
+                stale=current!=client.connection or not current.enabled
+            except Exception:
+                stale=True
+            if stale:
+                await self._close_stdio(identity)
+
+    def close_stdio(self,identity):
+        """Close a pooled STDIO session from synchronous owner code."""
+        client=self._stdio_clients.pop(identity,None)
+        if client is not None:
+            self._stdio_closing.append(client)
+            client.request_close()
+
+    async def close_all(self):
+        clients=list(self._stdio_clients.values())+list(self._stdio_closing)
+        self._stdio_clients.clear()
+        self._stdio_closing.clear()
+        self._stdio_locks.clear()
+        self._stdio_loop=None
+        for client in clients:
+            await self._close_client(client)
+
 
     def _skill_path(self,c):
         return self.registry.path.with_name("skill-"+c.id+".json")
@@ -340,7 +455,11 @@ class Manager:
 
     def remove(self,identity):
         c=self.registry.get(identity)
-        self.registry.remove(identity,self.vault)
+        try:
+            self.registry.remove(identity,self.vault)
+        finally:
+            # The enrollment may be gone or disabled; never keep its child.
+            self.close_stdio(identity)
         # Exact owner records keyed by immutable UUID; no recursive removal.
         for path in (self._catalog_path(c),self._skill_path(c)):
             if path.exists():

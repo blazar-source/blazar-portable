@@ -71,3 +71,12 @@ Do not mix old and new manager revisions in one configuration directory.
 A legacy empty lock is not presumed stale. Stop the previous manager, back
 up its local configuration, and verify unfinished operations before migration.
 Use the pre-migration configuration backup for rollback.
+
+## Persistent STDIO and Computer Use (R4)
+
+Local STDIO calls reuse a process; UI Automation labels survive across calls.
+After reconnect or process failure obtain a new Snapshot. Uncertain actions are
+never replayed automatically. HTTP sessions retain their previous behavior.
+The existing External MCP wizard can prepare the pinned Windows-MCP 0.9.1
+runtime automatically. The owner explicitly enrolls and publishes it.
+[Computer Use R4 / RU/EN](COMPUTER_USE_R4.md).

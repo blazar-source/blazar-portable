@@ -1,4 +1,4 @@
-# Quick start — BLAZAR Portable R3
+# Quick start — BLAZAR Portable R4
 
 [Русский](QUICK_START.md) · [AI-assisted setup](INSTALL_WITH_AI.en.md)
 
@@ -6,7 +6,7 @@
 
 ## 1. Download and install
 
-Download the [EXE installer](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-Setup-R3-Windows-x64.exe) (recommended), or the [standalone ZIP](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-R3-Windows-x64.zip). Compare SHA-256 with [SHA256SUMS.txt](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/SHA256SUMS.txt) from the [release](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3). Read the binary terms and notices. This is an unsigned alpha; never disable OS protections.
+Download the [EXE installer](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-Setup-R4-Windows-x64.exe) (recommended), or the [standalone ZIP](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-R4-Windows-x64.zip). Compare SHA-256 with [SHA256SUMS.txt](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/SHA256SUMS.txt) from the [release](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.6-r4). Read the binary terms and notices. This is an unsigned alpha; never disable OS protections.
 
 Run Setup under your ordinary account, accept the terms, then open BLAZAR from Start. For ZIP extract the entire directory and open BLAZAR-Portable.exe; keep _internal and all other files together.
 
@@ -27,3 +27,7 @@ Copy the generated stdio command and arguments into your compatible local client
 Close only this instance's wizard and active MCP connection. Use the reviewed installer or Start-menu Repair. R3 automatically pauses and restores its verified default Recovery task. Settings and vault remain. If interrupted, retry the same reviewed installer; do not delete maintenance files. Uninstall preserves settings and vault. [Details](PORTABLE_INSTALLER.md).
 
 [External MCP](EXTERNAL_MCP_MANAGER.en.md) · [Security](../SECURITY.md) · [R3 status](RELEASE_R3.md) · [Source setup](PORTABLE_BOOTSTRAP.md)
+
+## Optional Computer Use
+
+After saving base settings, open External MCP and prepare Computer Use. Follow [the RU/EN guide](COMPUTER_USE_R4.md). First setup needs internet, not a separately installed Python.

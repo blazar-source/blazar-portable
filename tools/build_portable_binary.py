@@ -86,6 +86,7 @@ def main() -> int:
             "--hidden-import", "win32com.client",
             "--add-data", f"{ROOT / 'installers/browser-owner-login.ps1'}{os.pathsep}installers",
         ]
+        arguments[-1:-1] = ["--add-data", f"{ROOT / 'portable/computer_use_payload'}{os.pathsep}portable/computer_use_payload"]
         subprocess.run([sys.executable, str(ROOT / "tools/prepare_browser_payload.py")],
                        cwd=ROOT, check=True, timeout=600)
         for name in ("node.exe", "node-LICENSE.txt", "playwright-core.tgz"):

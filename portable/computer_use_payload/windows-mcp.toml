@@ -1,0 +1,10 @@
+[server]
+transport = "stdio"
+language = "en"
+
+[control]
+enabled = true
+policy = "strict"
+idle_timeout_seconds = 10.0
+# Keep the upstream initial takeover countdown and local user veto.
+consent_countdown_seconds = 10

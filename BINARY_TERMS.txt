@@ -1,4 +1,4 @@
-BLAZAR Portable R3 — binary distribution terms / Условия бинарной сборки
+BLAZAR Portable R4 — binary distribution terms / Условия бинарной сборки
 
 Read before installing, running or redistributing this binary package.
 By accepting in Setup, or by using the standalone binary ZIP after reading
@@ -34,7 +34,7 @@ The alpha is supplied as-is, to the maximum extent allowed by applicable
 law, without a guarantee of fitness, uptime or compatibility. Use only
 authorized devices, accounts and data. Do not disable OS security.
 The package is unsigned; verify its published SHA-256 before use.
-The current R3 local workflow is tested; cloud and other client acceptance
+The local Windows workflow is tested; cloud and other client acceptance
 are separate and not established. The BLAZAR license and upstream terms
 remain authoritative for their respective components.
 

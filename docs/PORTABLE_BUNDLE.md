@@ -1,6 +1,6 @@
 # Self-contained bundle / Автономный пакет — R3
 
-The [R3 standalone Windows x64 ZIP](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-R3-Windows-x64.zip) is publicly available; verify [SHA-256](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/SHA256SUMS.txt). The public source archive is different and requires the
+The [R4 standalone Windows x64 ZIP](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-R4-Windows-x64.zip) is publicly available; verify [SHA-256](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/SHA256SUMS.txt). The public source archive is different and requires the
 [source bootstrap](PORTABLE_BOOTSTRAP.md) or a [developer build](BUILD_FROM_SOURCE.md).
 
 Use the official R3 binary package:

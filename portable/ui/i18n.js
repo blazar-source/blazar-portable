@@ -500,10 +500,10 @@ window.BLAZAR_I18N = (() => {
     "Working folders, enrolled commands and durable jobs."
   ],
   "computer-use": [
-    "Экран и приложения",
-    "Управление выбранными окнами Windows с локальным подтверждением.",
-    "Computer Use",
-    "Control selected Windows application windows with local approval."
+    "Экран и приложения (локальное подтверждение)",
+    "Существующий режим выбранных окон; полный Computer Use доступен во внешних MCP.",
+    "Attended window control (legacy)",
+    "Existing scoped window control; full Computer Use is available under External MCP."
   ],
   "chrome": [
     "Обычный Chrome (рекомендуем)",

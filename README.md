@@ -20,9 +20,9 @@ BLAZAR соединяет совместимый MCP-клиент с твоим 
 
 ## Скачать и начать
 
-**R3 — публичная alpha для Windows 10/11 x64.** Для локального запуска не нужны отдельный Python, Git, терминал или VPS.
+**R4 — публичная alpha для Windows 10/11 x64.** Для локального запуска не нужны отдельный Python, Git, терминал или VPS.
 
-[**Скачать установщик Windows (EXE)**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-Setup-R3-Windows-x64.exe) · [**Автономный ZIP**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/BLAZAR-Portable-R3-Windows-x64.zip) · [Контрольные суммы SHA-256](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.5-r3/SHA256SUMS.txt) · [Описание релиза](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.5-r3)
+[**Скачать установщик Windows (EXE)**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-Setup-R4-Windows-x64.exe) · [**Автономный ZIP**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-R4-Windows-x64.zip) · [Контрольные суммы SHA-256](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/SHA256SUMS.txt) · [Описание релиза](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.6-r4)
 
 1. Скачай EXE, проверь SHA-256, прочитай и прими условия бинарной сборки. Запусти обычный установщик от своего пользователя и открой BLAZAR из меню «Пуск».
 2. Выбери язык, «Быстрый старт» или нужные модули. Проверь и сохрани настройки. Для Chrome выполни одноразовое подключение расширения.
@@ -34,14 +34,19 @@ BLAZAR соединяет совместимый MCP-клиент с твоим 
 
 Это неподписанная alpha, а не гарантия промышленной или облачной готовности. Прочитай [условия бинарной сборки](BINARY_TERMS.txt) и [лицензии сторонних компонентов](docs/THIRD_PARTY_NOTICES.md). Не отключай средства защиты ОС.
 
-### Что нового в R3
+### Что нового в R4
 
 - Единый пользовательский установщик и мастер RU/EN.
 - Автоматическая временная остановка и восстановление Recovery при обновлении стандартного профиля Windows. Сохранение настроек и DPAPI-ключа.
 - Защита от ложного успешного обновления при занятых файлах; повторное восстановление после незавершённой установки.
 - Chrome Native 0.3.8, менеджер внешних MCP и подсказки следующего шага.
 
-**Проверки:** 420 тестов Windows: 391 PASS, 29 платформенных или opt-in пропусков, 0 ошибок. Реальные установка/обновление с работающим Recovery, Repair, удаление и повторная установка проверены на отдельной Windows Sandbox. Миграция существующего локального тестового профиля также принята. [Протокол и границы приёмки](docs/RELEASE_R3.md).
+**Базовая регрессия R3:** 420 тестов Windows: 391 PASS, 29 платформенных или opt-in пропусков, 0 ошибок. Реальные установка/обновление с работающим Recovery, Repair, удаление и повторная установка проверены на отдельной Windows Sandbox. Миграция существующего локального тестового профиля также принята. [Протокол R4 и границы приёмки](docs/RELEASE_R4.md).
+
+
+### Computer Use — новое в R4
+
+Управление обычным рабочим столом Windows через CursorTouch Windows-MCP 0.9.1: изображения экрана, UI Automation, мышь, клавиатура, окна и программы. Постоянные STDIO-сессии сохраняют идентификаторы элементов между вызовами. Сохрани базовые настройки, открой **Внешние MCP → Подготовить Computer Use**, затем явно добавь и опубликуй подготовленное подключение. Python и закреплённые зависимости устанавливаются автоматически (при первой подготовке нужен интернет). Новых серверов и туннелей нет; прежний пооконный режим сохранён для старых профилей. [Инструкция RU/EN и ограничения](docs/COMPUTER_USE_R4.md).
 
 ### Какие задачи поручить ассистенту
 

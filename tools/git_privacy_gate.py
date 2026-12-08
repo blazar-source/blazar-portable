@@ -109,7 +109,9 @@ def matches(line: bytes):
         if match.group(1).lower() not in SAFE_USERS:
             yield "unix_username_path"
             break
-    if PHONE.search(line):
+    # SHA-256 lockfile tokens are public digests, not telephone numbers.
+    phone_line = re.sub(rb"(?<!\S)--hash=sha256:[a-f0-9]{64}(?=\s|$)", b"", line)
+    if PHONE.search(phone_line):
         yield "phone_number"
 
 

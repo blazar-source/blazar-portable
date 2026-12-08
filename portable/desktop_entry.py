@@ -31,6 +31,8 @@ def package_check() -> int:
         if os.name == "nt" and getattr(sys, "frozen", False):
             from portable.browser_deps import check_payload
             check_payload()
+            from portable.computer_use_setup import check_payload as check_cu_payload
+            check_cu_payload()
         detail = {
             "ok": True,
             "version": VERSION,

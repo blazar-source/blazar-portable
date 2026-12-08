@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / "dist" / "BLAZAR-Portable"
 GENERATED = ROOT / "build" / "portable-nsis"
 SCRIPT = ROOT / "packaging" / "windows" / "portable-installer.nsi"
-INSTALLER = ROOT / "dist" / "BLAZAR-Portable-Setup-alpha5-unsigned.exe"
+INSTALLER = ROOT / "dist" / "BLAZAR-Portable-Setup-alpha6-unsigned.exe"
 CI_FAULT_INSTALLER = ROOT / "dist" / "BLAZAR-Portable-CI-Abort-DO-NOT-SHIP.exe"
 
 
@@ -111,8 +111,8 @@ def main() -> int:
     if args.ci_fault_build and os.environ.get("GITHUB_ACTIONS") != "true":
         raise SystemExit("Fault injection compiler is allowed only on disposable GitHub CI")
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    if version != "0.1.0-alpha.5":
-        raise SystemExit("The unsigned installer recipe is pinned to alpha.5")
+    if version != "0.1.0-alpha.6":
+        raise SystemExit("The unsigned installer recipe is pinned to alpha.6")
     if __package__:
         from .build_pilot_zip import validate_bundle_root
     else:

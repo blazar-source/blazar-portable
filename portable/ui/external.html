@@ -13,6 +13,14 @@
 <h1>Внешние MCP</h1>
 <p class="lead">Подключи нужный сервис один раз. После публикации его инструменты станут доступны подключённым к BLAZAR ИИ-клиентам с правами оператора.</p>
 <div id="external-message" class="notification" role="status">Загружаю подключения…</div>
+<section id="computer-use-setup" class="confirm-box hidden">
+<h2>Computer Use · Windows-MCP</h2>
+<p>Экран, приложения, мышь, клавиатура и UI Automation. / Desktop screenshots, applications, mouse, keyboard and UI Automation.</p>
+<p class="small-meta">Первое включение автоматически скачивает проверенные зависимости и отдельный Python 3.14; интернет необходим. Доступ предоставляется только после обычного добавления и публикации MCP. / First preparation downloads pinned dependencies and a private Python runtime. Internet required. Access is granted only after explicit MCP enrollment and publication.</p>
+<p class="small-meta">Управление обычным разблокированным рабочим столом; пользователь может перехватить управление. Не предоставляй операторский доступ незнакомым клиентам. / Normal unlocked desktop only; local user takeover remains active. Trust your operator clients.</p>
+<button id="cu-prepare" class="button primary" type="button">Подготовить Computer Use / Prepare Computer Use</button>
+<p id="cu-status" class="small-meta"></p>
+</section>
 <section id="external-setup" class="confirm-box">
 <h2>Добавить сервер</h2>
 <p class="small-meta">Укажи название и тип подключения. Для удалённого OAuth сначала проверь данные сервера. Для локального STDIO укажи уже установленную программу.</p>

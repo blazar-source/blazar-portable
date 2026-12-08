@@ -3,24 +3,54 @@ from bridge.server.blazar_runtime import MCPServer
 from .external_manager import open_manager,error_result
 from . import external_jobs
 from mcp.types import Tool, ToolAnnotations, CallToolResult, TextContent
+import anyio
 import json
 
 
 class ExternalMCPServer(MCPServer):
     def __init__(self,*args,config_path=None,**kwargs):
         self.external_config=config_path
+        # One manager per process: its STDIO session pool must survive across
+        # list_tools/call_tool calls, so a new Manager per call would drop it.
+        self._external_manager=None
         super().__init__(*args,**kwargs)
 
     def external_manager(self):
         if self.external_config is None:
             return None
+        if self._external_manager is not None:
+            return self._external_manager
         try:
-            return open_manager(self.external_config)
+            manager=open_manager(self.external_config)
         except Exception:
             # A damaged optional registry must not break existing modules.
             return None
+        # Keep retrying while the owner has not created a registry yet, and
+        # cache once it exists so the STDIO pool is stable.
+        if manager is not None:
+            self._external_manager=manager
+        return manager
+
+    def run(self, transport="stdio", mount_path=None):
+        if transport!="stdio":
+            return super().run(transport=transport,mount_path=mount_path)
+        async def serve():
+            try:
+                await self.run_stdio_async()
+            finally:
+                manager=self._external_manager
+                if manager is not None:
+                    try:
+                        await manager.close_all()
+                    except Exception:
+                        pass
+        anyio.run(serve)
 
     async def list_tools(self):
+        # Close stale disabled local children on the next catalog request too.
+        # A persistent child is not a permanent entitlement.
+        if self._external_manager is not None:
+            await self._external_manager._reap_stdio_sessions()
         base=await super().list_tools()
         manager=self.external_manager()
         if manager is None:
