@@ -55,10 +55,23 @@ def collect(item):
  return {"name":name,"version":version,"license":license,"license_file":license_file,"notice_files":sorted(files),"sha256":checksum}
 print("Conservative locked Rust dependencies:",len(packages),flush=True)
 rows=[]
+# Reuse the previously verified, unchanged lock entries and their exact
+# archived notices. Only newly introduced dependency versions need fetching.
+prior_path=cache/"rust-license-inventory.json"
+prior={(r["name"],r["version"]):r for r in json.loads(prior_path.read_text(encoding="utf-8"))} if prior_path.exists() else {}
+missing=[]
+for key,checksum in sorted(packages.items()):
+ row=prior.get(key)
+ folder=out/(key[0]+"-"+key[1])
+ if row and row["sha256"]==checksum and all((folder/n).is_file() for n in row["notice_files"]) and (folder/"CRATE-LICENSE-EXPRESSION.txt").is_file():
+  rows.append(row)
+ else:missing.append((key,checksum))
+print("Reusing previously verified crate notices",len(rows),"new",len(missing),flush=True)
 with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
- for row in pool.map(collect,sorted(packages.items())):
+ for row in pool.map(collect,missing):
   rows.append(row)
   if len(rows)%20==0:print("verified crate notices",len(rows),flush=True)
+rows.sort(key=lambda r:(r["name"],r["version"]))
 (cache/"rust-license-inventory.json").write_text(json.dumps(rows,indent=2),encoding="utf-8")
 print("license expressions",dict(collections.Counter(r["license"] or "license-file" for r in rows)),flush=True)
 print("without explicit license notice",[r["name"]+"-"+r["version"] for r in rows if not any(re.match(r"(?i)^(?:licen[cs]e|copying|notice|copyright|unlicense)",PurePosixPath(x).name) for x in r["notice_files"])],flush=True)

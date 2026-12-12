@@ -30,6 +30,7 @@ BOOTSTRAP_SCHEMA = 1
 REQUIRED_PYTHON = (3, 11)
 REQUIRED_MCP_VERSION = "1.30.0"
 REQUIRED_PILLOW_VERSION = "13.0.0"
+REQUIRED_PYWINPTY_VERSION = "3.1.2"
 
 
 class BootstrapError(RuntimeError):
@@ -85,11 +86,12 @@ class BootstrapManager:
         content = self.requirements.read_bytes()
         if len(content) > 65536:
             raise BootstrapError("Слишком большой список зависимостей.")
-        # Only the reviewed, pinned Core and Windows image dependency may be fetched.
+        # Only reviewed pinned Core and Windows dependencies may be fetched.
         active = [line.strip() for line in content.decode("utf-8").splitlines()
                   if line.strip() and not line.lstrip().startswith("#")]
         expected = [f"mcp=={REQUIRED_MCP_VERSION}",
-                    f"Pillow=={REQUIRED_PILLOW_VERSION}; sys_platform == 'win32'"]
+                    f"Pillow=={REQUIRED_PILLOW_VERSION}; sys_platform == 'win32'",
+                    f"pywinpty=={REQUIRED_PYWINPTY_VERSION}; sys_platform == 'win32'"]
         if active != expected:
             raise BootstrapError("Состав Core изменился: нужна новая проверка установщика.")
         return _sha(content)
@@ -153,7 +155,7 @@ class BootstrapManager:
                 "from portable.server import build; "
                 "import asyncio; "
                 f"assert version('mcp') == '{REQUIRED_MCP_VERSION}'; "
-                + (f"assert version('Pillow') == '{REQUIRED_PILLOW_VERSION}'; " if os.name == "nt" else "")
+                + (f"assert version('Pillow') == '{REQUIRED_PILLOW_VERSION}'; assert version('pywinpty') == '{REQUIRED_PYWINPTY_VERSION}'; " if os.name == "nt" else "")
                 + "assert sorted(x.name for x in asyncio.run(build(DEFAULTS).list_tools())) == ['portable_status']")
         self._execute([str(_python_of(directory)), "-c", code], timeout=40)
 

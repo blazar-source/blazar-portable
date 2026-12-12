@@ -1,3 +1,5 @@
 # Security-audited alpha baseline (fixes CVEs reported against 1.29.0).
 mcp==1.30.0
 Pillow==13.0.0; sys_platform == 'win32'
+
+pywinpty==3.1.2; sys_platform == 'win32'

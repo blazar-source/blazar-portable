@@ -83,6 +83,8 @@ def main() -> int:
     if os.name == "nt":
         arguments[-1:-1]=[
             "--hidden-import", "win32security",
+            "--collect-all", "winpty",
+            "--copy-metadata", "pywinpty",
             "--hidden-import", "win32com.client",
             "--add-data", f"{ROOT / 'installers/browser-owner-login.ps1'}{os.pathsep}installers",
         ]

@@ -86,7 +86,8 @@ def main(argv: list[str] | None = None) -> int:
     grant.add_argument("id")
     grant.add_argument("--cwd", required=True)
     grant.add_argument("--argv-json", required=True)
-    grant.add_argument("--confirm", required=True, choices=["ALLOW-COMMAND"])
+    grant.add_argument("--interactive", action="store_true", help="Explicitly allow interactive PTY input; full application/owner rights")
+    grant.add_argument("--confirm", required=True, choices=["ALLOW-COMMAND","ALLOW-INTERACTIVE-COMMAND"])
     revoke = sub.add_parser("revoke-command", help="Revoke local command grant")
     revoke.add_argument("id")
     pairing = sub.add_parser("pair-linux", help="Import an owner-selected private pairing file")
@@ -272,6 +273,8 @@ def main(argv: list[str] | None = None) -> int:
             write(args.config,settings)
             print("Workspace updated; old command grants cleared. Reconnect MCP.")
         elif args.command == "grant-command":
+            if args.confirm != ("ALLOW-INTERACTIVE-COMMAND" if args.interactive else "ALLOW-COMMAND"):
+                raise ValueError("Interactive command requires explicit local enrollment")
             from .files_terminal import policy, executable_hash, validate_grants
             paths=policy(args.config,settings["permissions"]["allowed_roots"])
             paths.check(args.cwd)
@@ -280,6 +283,8 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("Expected exact JSON argv array")
             grants=settings["permissions"].get("terminal_commands",[])
             entry={"id":args.id,"argv":argv,"cwd":args.cwd,"sha256":executable_hash(argv[0])}
+            if args.interactive:
+                entry["interactive"]=True
             grants=[x for x in grants if x["id"]!=args.id]+[entry]
             validate_grants(grants)
             settings["permissions"]["terminal_commands"]=grants

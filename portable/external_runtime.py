@@ -38,6 +38,10 @@ class ExternalMCPServer(MCPServer):
             try:
                 await self.run_stdio_async()
             finally:
+                close_terminal=getattr(self,"_portable_terminal_close",None)
+                if close_terminal is not None:
+                    try:close_terminal()
+                    except Exception:pass
                 manager=self._external_manager
                 if manager is not None:
                     try:

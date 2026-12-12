@@ -20,9 +20,9 @@ BLAZAR соединяет совместимый MCP-клиент с твоим 
 
 ## Скачать и начать
 
-**R4 — публичная alpha для Windows 10/11 x64.** Для локального запуска не нужны отдельный Python, Git, терминал или VPS.
+**R5 — публичная alpha для Windows 10/11 x64.** Для локального запуска не нужны отдельный Python, Git, терминал или VPS.
 
-[**Скачать установщик Windows (EXE)**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-Setup-R4-Windows-x64.exe) · [**Автономный ZIP**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-R4-Windows-x64.zip) · [Контрольные суммы SHA-256](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/SHA256SUMS.txt) · [Описание релиза](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.6-r4)
+[**Скачать установщик Windows (EXE)**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.7-r5/BLAZAR-Portable-Setup-R5-Windows-x64.exe) · [**Автономный ZIP**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.7-r5/BLAZAR-Portable-R5-Windows-x64.zip) · [Контрольные суммы SHA-256](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.7-r5/SHA256SUMS.txt) · [Описание релиза](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.7-r5)
 
 1. Скачай EXE, проверь SHA-256, прочитай и прими условия бинарной сборки. Запусти обычный установщик от своего пользователя и открой BLAZAR из меню «Пуск».
 2. Выбери язык, «Быстрый старт» или нужные модули. Проверь и сохрани настройки. Для Chrome выполни одноразовое подключение расширения.
@@ -43,6 +43,10 @@ BLAZAR соединяет совместимый MCP-клиент с твоим 
 
 **Базовая регрессия R3:** 420 тестов Windows: 391 PASS, 29 платформенных или opt-in пропусков, 0 ошибок. Реальные установка/обновление с работающим Recovery, Repair, удаление и повторная установка проверены на отдельной Windows Sandbox. Миграция существующего локального тестового профиля также принята. [Протокол R4 и границы приёмки](docs/RELEASE_R4.md).
 
+
+### Общий терминал — новое в R5
+
+Открой общий нативный терминал с ИИ, вводи пароли лично и продолжай работу с ассистентом в той же сессии. Штатные разрешения на команды; без дополнительной службы. [Настройка и ограничения](docs/SHARED_TERMINAL_R5.md) · [Приёмка R5](docs/RELEASE_R5.md).
 
 ### Computer Use — новое в R4
 

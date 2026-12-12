@@ -47,9 +47,33 @@ def shell_argv(shell, command):
     raise ValueError("unsupported terminal shell")
 
 
+def visible_environment():
+    screen = shutil.which("screen")
+    terminal = shutil.which("ptyxis")
+    if not screen or not terminal:
+        raise ValueError("visible terminal requires installed GNU Screen and Ptyxis")
+    env = {**os.environ, "TERM": "xterm-256color", "SCREENRC": "/dev/null", "SYSSCREENRC": "/dev/null"}
+    if not (env.get("DISPLAY") or env.get("WAYLAND_DISPLAY")):
+        result = subprocess.run(["systemctl", "--user", "show-environment"],
+                                capture_output=True, text=True, timeout=3)
+        for line in result.stdout.splitlines():
+            key, _, value = line.partition("=")
+            if key in {"DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS"}:
+                env[key] = value
+    if not (env.get("DISPLAY") or env.get("WAYLAND_DISPLAY")):
+        raise ValueError("no graphical desktop available")
+    return screen, terminal, env
+
+
 class PtySession:
-    def __init__(self, sid, argv, cwd, paths, record, journal):
+    def __init__(self, sid, argv, cwd, paths, record, journal, visible_env=None):
         self.sid, self.record, self.journal = sid, record, journal
+        self.visible_env = visible_env
+        self.screen_name = "blazar-" + sid if visible_env else None
+        self.screen_id = None
+        self.display_process = None
+        if visible_env:
+            argv = [visible_env[0], "-c", "/dev/null", "-U", "-m", "-S", self.screen_name, *argv]
         self.buf, self.base = bytearray(), 0
         self.lock = threading.RLock()
         self.process_lock = threading.RLock()
@@ -69,7 +93,7 @@ class PtySession:
                                                 cwd=f"/proc/self/fd/{cwd_fd}", pass_fds=(cwd_fd,),
                                                 stdin=slave, stdout=slave, stderr=slave,
                                                 start_new_session=True, close_fds=True,
-                                                env={**os.environ, "TERM": "xterm-256color"})
+                                                env=visible_env[2] if visible_env else {**os.environ, "TERM": "xterm-256color"})
             self.identity = process_identity(self.process.pid)
             self.record.update(state="running", process=self.identity, result_verified=False)
             journal.write_json(sid + ".json", self.record)
@@ -89,6 +113,59 @@ class PtySession:
         finally:
             os.close(slave)
 
+    def visible(self):
+        return self.display_process is not None and self.display_process.poll() is None
+
+    def find_screen(self):
+        if not self.visible_env:
+            return None
+        result = subprocess.run([self.visible_env[0], "-ls", self.screen_name],
+                                capture_output=True, text=True, timeout=2, env=self.visible_env[2])
+        match = re.search(r"\b(\d+\." + re.escape(self.screen_name) + r")\s", result.stdout)
+        return match[1] if match else None
+
+    def show_console(self):
+        if self.visible():
+            return
+        if not self.visible_env:
+            raise ValueError("start a new visible Linux terminal; an ordinary PTY is not a Screen session")
+        deadline = time.monotonic() + 4
+        while self.alive and time.monotonic() < deadline:
+            self.screen_id = self.find_screen()
+            if self.screen_id:
+                break
+            time.sleep(0.1)
+        if not self.screen_id:
+            raise ValueError("visible Screen session not available")
+        screen, terminal, env = self.visible_env
+        self.display_process = subprocess.Popen(
+            [terminal, "--standalone", "--new-window", "--title", "BLAZAR Terminal " + self.sid[:8],
+             "--", screen, "-x", self.screen_id], env=env, stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        # Ptyxis owns this window; never scan or attach to unrelated terminals.
+        time.sleep(0.3)
+        if self.display_process.poll() is not None:
+            raise ValueError("graphical terminal did not open")
+
+    def close_screen(self):
+        if not self.visible_env:
+            return
+        try:
+            screen_id = self.screen_id or self.find_screen()
+            if screen_id:
+                subprocess.run([self.visible_env[0], "-S", screen_id, "-X", "quit"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                               env=self.visible_env[2], timeout=3)
+        except (OSError, subprocess.SubprocessError):
+            pass
+        if self.display_process is not None:
+            try:
+                self.display_process.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                self.display_process.terminate()
+            except OSError:
+                pass
+
     def resize(self, cols, rows):
         if type(cols) is not int or type(rows) is not int or not 20 <= cols <= 400 or not 5 <= rows <= 200:
             raise ValueError("terminal size outside supported bounds")
@@ -104,6 +181,7 @@ class PtySession:
         with self.process_lock:
             if self.reaped:
                 return
+            self.close_screen()
             # As the parent we keep the process unreaped until group cleanup.
             if process_alive(self.identity):
                 try:
@@ -133,6 +211,7 @@ class PtySession:
                     break
                 with self.lock:
                     self.buf.extend(data)
+                    self.last = time.monotonic()
                     overflow = max(0, len(self.buf) - 1_000_000)
                     if overflow:
                         del self.buf[:overflow]
@@ -243,7 +322,7 @@ class PtySession:
 
     def info(self):
         return {"session_id": self.sid, "cwd": self.record["cwd"], "shell": self.record["shell"],
-                "pid": self.identity["pid"], "alive": self.alive, "state": self.record["state"]}
+                "pid": self.identity["pid"], "alive": self.alive, "state": self.record["state"], "visible": self.visible()}
 
 
 class Sessions:
@@ -264,6 +343,9 @@ class Sessions:
 
     def start(self, body):
         shell = body.get("shell", "bash")
+        visible = body.get("visible", False)
+        if type(visible) is not bool:
+            raise ValueError("visible must be boolean")
         argv = shell_argv(shell, body.get("command"))
         key = body.get("client_key")
         sid_requested = body.get("session_id")
@@ -274,7 +356,10 @@ class Sessions:
         if not key and not sid_requested:
             raise ValueError("stable client_key or existing session_id required")
         with self.paths.cwd(body.get("cwd")) as (cwd, _):
-            digest = fingerprint({"argv": argv, "cwd": cwd})
+            request = {"argv": argv, "cwd": cwd}
+            if visible:
+                request["visible"] = True
+            digest = fingerprint(request)
         key_hash = hashlib.sha256(key.encode()).hexdigest() if key else None
         with self.lock:
             for sid in self.journal.names():
@@ -282,10 +367,12 @@ class Sessions:
                     continue
                 record = self.journal.json(sid)
                 if sid_requested == record.get("session_id") or key_hash and key_hash == record.get("key_sha256"):
-                    if record.get("request_sha256") != digest:
+                    if not sid_requested and record.get("request_sha256") != digest:
                         raise ValueError("session_key_conflict: arguments differ")
                     current = self.sessions.get(record["session_id"])
                     if current is not None and current.alive:
+                        if visible:
+                            current.show_console()
                         return {"ok": True, **current.info(), "reused": True}
                     return {"ok": False, "session_id": record["session_id"], "state": "interrupted_unknown",
                             "outcome_unknown": not record.get("result_verified", False), "retry_safe": False,
@@ -296,16 +383,24 @@ class Sessions:
                 raise ValueError("four concurrent sessions already active")
             if len(self.journal.names()) >= 1000:
                 raise ValueError("session history limit reached; owner archival required")
+            visible_env = visible_environment() if visible else None
             sid = secrets.token_hex(16)
             record = {"session_id": sid, "key_sha256": key_hash, "request_sha256": digest, "cwd": cwd,
                       "shell": shell, "state": "prepared", "created_at": time.time(), "result_verified": False}
             self.journal.write_json(sid + ".json", record, exclusive=True)
             try:
-                session = PtySession(sid, argv, cwd, self.paths, record, self.journal)
+                session = PtySession(sid, argv, cwd, self.paths, record, self.journal, visible_env=visible_env)
             except (OSError, ValueError, subprocess.SubprocessError):
                 return {"ok": False, "session_id": sid, "outcome_unknown": True, "retry_safe": False,
                         "error": "PTY start result unavailable; inspect workspace and journal; do not replay this key"}
             self.sessions[sid] = session
+            if visible:
+                try:
+                    session.show_console()
+                except (OSError, ValueError, subprocess.SubprocessError):
+                    session.stop()
+                    return {"ok": False, "session_id": sid, "error": "visible terminal failed; not replaying command",
+                            "outcome_unknown": True, "retry_safe": False}
             return {"ok": True, **session.info(), "reused": False}
 
     def get(self, sid):

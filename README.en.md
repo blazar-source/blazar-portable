@@ -20,9 +20,9 @@ Features depend on enabled modules, installed software and your client. Chrome N
 
 ## Download and start
 
-**R4 — public Windows x64 alpha · Windows 10/11.** No separate Python, Git, terminal or VPS is required for local use.
+**R5 — public Windows x64 alpha · Windows 10/11.** No separate Python, Git, terminal or VPS is required for local use.
 
-[**Download the Windows installer (EXE)**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-Setup-R4-Windows-x64.exe) · [**Standalone ZIP**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/BLAZAR-Portable-R4-Windows-x64.zip) · [SHA-256 checksums](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.6-r4/SHA256SUMS.txt) · [Release notes](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.6-r4)
+[**Download the Windows installer (EXE)**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.7-r5/BLAZAR-Portable-Setup-R5-Windows-x64.exe) · [**Standalone ZIP**](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.7-r5/BLAZAR-Portable-R5-Windows-x64.zip) · [SHA-256 checksums](https://github.com/blazar-source/blazar-portable/releases/download/v0.1.0-alpha.7-r5/SHA256SUMS.txt) · [Release notes](https://github.com/blazar-source/blazar-portable/releases/tag/v0.1.0-alpha.7-r5)
 
 1. Download the EXE, verify its SHA-256, read and accept the binary terms, then run Setup under your ordinary user account. Launch BLAZAR from the Start menu.
 2. Select your language and Quick Start or the modules you need. Preview and save. For Chrome, follow the one-time extension enrollment.
@@ -56,6 +56,10 @@ This is an unsigned alpha, not a production or cloud service guarantee. Review [
 
 Specialized modules may require additional software and configuration. Telegram and Hyper-V are not ready. Linux and other MCP clients have not received new independent R3 acceptance.
 
+
+### Shared terminal — new in R5
+
+Open a native terminal shared with your AI, type credentials locally, then let the assistant continue in the same session. Existing local command permissions; no additional service. [Setup and limits](docs/SHARED_TERMINAL_R5.md) · [R5 acceptance](docs/RELEASE_R5.md).
 
 ### Computer Use — new in R4
 

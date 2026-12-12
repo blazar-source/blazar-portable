@@ -23,8 +23,7 @@ The wizard exposes explicit roots; local CLI also supports:
 Use the existing --config option before the verb to select a separate profile.
 Changing workspace roots clears prior terminal grants. Disable retains settings
 and files. The module is embedded Python code, like Diagnostics; individual
-binary removal is not applicable. Independent Ubuntu acceptance and full
-interactive terminal/job parity remain future work. No production Agent change.
+binary removal is not applicable. Independent Ubuntu acceptance remains future work. See the R5 shared terminal guide for the separate interactive mode. No production Agent change.
 
 Local Windows unit tests and real MCP SDK stdio smoke passed on disposable
 folders, including six file calls, exact terminal grant, protected path denial,
@@ -62,8 +61,7 @@ are retired as not_submitted, never executed by a new runner. Disable or
 permission changes cancel subsequent execution cooperatively; an in-flight
 operation cannot be rolled back. Logs are final-only and hidden if original
 permissions have changed. Journal is limited to 1000 jobs; owner archival
-and crash recovery of a stale submission lock remain manual. No interactive
-PTY or arbitrary shell mode yet.
+and crash recovery of a stale submission lock remain manual. This describes the alpha.2 baseline; R5 adds a separate enrolled interactive PTY mode.
 
 Acceptance, 2026-11-26: the first native SDK smoke demonstrated that the
 SDK closes its owned process tree; the independent owner-started runner is
@@ -76,3 +74,7 @@ rejection, active cancellation, timeout, denied ungranted command/path and
 revocation. Existing frozen file/terminal smoke also passed. Previous runner
 reservation retirement is implemented but not independently fault-injected.
 No production Agent or user service changes.
+
+## Shared terminal (R5)
+
+See [RU/EN setup and scope](SHARED_TERMINAL_R5.md).

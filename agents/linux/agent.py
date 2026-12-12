@@ -116,7 +116,7 @@ class LinuxAgent:
     def health(self):
         return {"ok": True, "agent": "blazar-linux-agent", "version": VERSION, "pid": os.getpid(),
                 "channel": {"protocol": PROTOCOL, "epoch": self.channel.epoch},
-                "capabilities": {"files": True, "git": True, "jobs": True, "pty": True,
+                "capabilities": {"files": True, "git": True, "jobs": True, "pty": True, "visible_terminal": True,
                                  "dev_file_api": True, "artifact_peer": False,
                                  "job_recovery": "durable-worker", "pty_recovery": "unknown-no-replay"}}
 

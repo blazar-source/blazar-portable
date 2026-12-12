@@ -62,6 +62,14 @@ def main(argv: list[str] | None = None) -> int:
     if items and items[0].startswith("chrome-extension://"):
         from portable.chrome_native import main_native
         return main_native(items)
+    if len(items) == 2 and items[0] == "--shared-terminal-console":
+        # Private child entrypoint. No settings or credentials are read.
+        import re
+        if not re.fullmatch(r"[0-9a-f]{32}", items[1]):
+            return 2
+        from agents.windows.visible_console import _console_main
+        sys.argv = [sys.argv[0], items[1]]
+        return _console_main() or 0
     if items == ["--package-check"]:
         return package_check()
     if not items:

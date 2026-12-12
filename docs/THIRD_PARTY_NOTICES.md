@@ -19,3 +19,7 @@ They are retrieved from the official distribution sources only when the owner
 chooses preparation; original upstream wheel metadata and Python license
 remain in that per-profile installation. The existing Core redistribution
 review still applies to the unchanged Python 3.11 baseline.
+
+## R5 shared terminal
+
+The R5 distribution adds pinned pywinpty 3.1.2 (official wheel), Microsoft.Windows.Console.ConPTY 1.25.260930003 (MIT), and WinPTY 0.4.3 (conda-forge build h57928b3_5). Bundled native binaries were checked byte-for-byte against the reviewed wheel and the respective upstream packages. Original notice texts, exact hashes and the expanded 153-entry conservative Rust lock inventory are included in the release assets. The previous R4 binary terms remain unchanged and apply to R5. This is a technical redistribution review, not an independent legal audit.

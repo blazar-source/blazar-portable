@@ -25,7 +25,7 @@ Var UpgradePrepared
 
 
 !ifndef OUTPUT_FILENAME
-  !define OUTPUT_FILENAME "BLAZAR-Portable-Setup-alpha6-unsigned.exe"
+  !define OUTPUT_FILENAME "BLAZAR-Portable-Setup-alpha7-unsigned.exe"
 !endif
 Name "BLAZAR MCP Bridge Portable ${PRODUCT_VERSION}"
 OutFile "${PROJECT_ROOT}\dist\${OUTPUT_FILENAME}"
@@ -41,20 +41,20 @@ SetOverwrite try
 ShowInstDetails show
 ShowUninstDetails show
 !ifdef BLAZAR_PUBLIC_BINARY
-  BrandingText "BLAZAR Portable R4 · unsigned alpha"
+  BrandingText "BLAZAR Portable R5 · unsigned alpha"
 !else
   BrandingText "BLAZAR Portable · private alpha · local Core only"
 !endif
 
-VIProductVersion "0.1.0.6"
+VIProductVersion "0.1.0.7"
 VIAddVersionKey "ProductName" "BLAZAR MCP Bridge Portable"
 !ifdef BLAZAR_PUBLIC_BINARY
-  VIAddVersionKey "FileDescription" "BLAZAR Portable R4 unsigned per-user installer"
+  VIAddVersionKey "FileDescription" "BLAZAR Portable R5 unsigned per-user installer"
 !else
   VIAddVersionKey "FileDescription" "Private unsigned per-user Core installer"
 !endif
 VIAddVersionKey "ProductVersion" "${PRODUCT_VERSION}"
-VIAddVersionKey "FileVersion" "0.1.0.6"
+VIAddVersionKey "FileVersion" "0.1.0.7"
 VIAddVersionKey "LegalCopyright" "Copyright (c) BLAZAR"
 
 !define MUI_ABORTWARNING

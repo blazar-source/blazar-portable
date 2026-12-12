@@ -6,6 +6,7 @@ the verified browser payload and the audited NSIS distribution.
 No user data or personal paths appear in the generated distribution.
 """
 from pathlib import Path, PurePosixPath
+import tomllib
 import argparse, hashlib, importlib.metadata as md, json, os, re, shutil, tarfile, zipfile, sys
 
 ROOT=Path.cwd()
@@ -15,7 +16,7 @@ PKG_NAMES=(
  "annotated-types","anyio","attrs","certifi","click","h11","httpcore","httpx",
  "httpx-sse","idna","jsonschema","jsonschema-specifications","mcp","pillow",
  "pydantic","pydantic-core","pydantic-settings","python-dotenv","python-multipart",
- "pywin32","referencing","rpds-py","sse-starlette","starlette",
+ "pywin32","pywinpty","referencing","rpds-py","sse-starlette","starlette",
  "typing-extensions","typing-inspection","uvicorn","pyinstaller","pyinstaller-hooks-contrib",
 )
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -90,8 +91,44 @@ def main():
  nsis=args.nsis_copying.resolve(strict=True)
  inventory.append({"component":"NSIS 3.13 (zlib compressor, stock installer components)","notices":[addfile("NSIS 3.13",nsis,"https://nsis.sourceforge.io/License")]})
  inventory.append({"component":"CursorTouch Windows-MCP 0.9.1 (optional downloaded component)","notices":[addfile("CursorTouch Windows-MCP 0.9.1",BUNDLE/"_internal/portable/computer_use_payload/Windows-MCP-LICENSE.txt","https://github.com/CursorTouch/Windows-MCP/tree/v0.9.1")]})
+ pty=ROOT/"build/pty-license-inputs"
+ wheel=pty/"pywinpty-3.1.2-cp311-cp311-win_amd64.whl"
+ assert sha(wheel.read_bytes())=="a58997fa8519694725dca4a297aa7bebada3675263742cfb12fbc5eb09d466e7"
+ binary_hashes={}
+ with zipfile.ZipFile(wheel) as z:
+  for member in ("conpty.dll","OpenConsole.exe","winpty.dll","winpty-agent.exe","_winpty.cp311-win_amd64.pyd"):
+   b=z.read("winpty/"+member)
+   assert (BUNDLE/"_internal/winpty"/member).read_bytes()==b,member
+   binary_hashes[member]=sha(b)
+ nuget=pty/"microsoft.windows.console.conpty.1.25.260930003.nupkg"
+ assert sha(nuget.read_bytes())=="02b07b349af66d801159bdf9e440d4a1ce78bb951f37fc8609731665afdae7ee"
+ comp="Microsoft.Windows.Console.ConPTY 1.25.260930003"
+ source="https://www.nuget.org/packages/Microsoft.Windows.Console.ConPTY/1.25.260930003"
+ with zipfile.ZipFile(nuget) as z:
+  nuspec=z.read(next(n for n in z.namelist() if n.lower().endswith(".nuspec")))
+  for name in ("conpty.dll","OpenConsole.exe"):
+   assert binary_hashes[name] in {sha(z.read(n)) for n in z.namelist() if PurePosixPath(n).name.lower()==name.lower()}
+  notices=[add(comp,"Original NuGet metadata",nuspec,source),
+           addfile(comp,pty/"Microsoft-Terminal-LICENSE.txt","https://github.com/microsoft/terminal/blob/main/LICENSE")]
+ inventory.append({"component":comp,"license_expression":"MIT","package_sha256":sha(nuget.read_bytes()),"binary_sha256":{n:binary_hashes[n] for n in ("conpty.dll","OpenConsole.exe")},"notices":notices})
+ provenance=json.loads((pty/"winpty-conda-provenance.json").read_text(encoding="utf-8"))
+ assert provenance["sha256"]=="e3f7a6759d154445b320e7a4d87445e783946fa39f7f3740033d36b2011e7d52"
+ assert sha((pty/PurePosixPath(provenance["package"]).name).read_bytes())==provenance["sha256"]
+ assert provenance["matched_binaries"]=={n:binary_hashes[n] for n in ("winpty.dll","winpty-agent.exe")}
+ comp="WinPTY 0.4.3 (conda-forge build h57928b3_5)"
+ source="https://anaconda.org/conda-forge/winpty"
+ notices=[addfile(comp,p,source) for p in sorted((pty/"winpty-notices").rglob("*")) if p.is_file()]
+ assert notices
+ inventory.append({"component":comp,"package_sha256":provenance["sha256"],"binary_sha256":provenance["matched_binaries"],"notices":notices})
  crates=json.loads((CACHE/"rust-license-inventory.json").read_text(encoding="utf-8"))
- assert len(crates)==117
+ locked={}
+ for lock in CACHE.glob("*-Cargo.lock"):
+  for dep in tomllib.loads(lock.read_text(encoding="utf-8"))["package"]:
+   if dep.get("source","").startswith("registry+"):
+    key=(dep["name"],dep["version"])
+    assert key not in locked or locked[key]==dep["checksum"]
+    locked[key]=dep["checksum"]
+ assert len(crates)==len(locked) and {(c["name"],c["version"]):c["sha256"] for c in crates}==locked
  for c in crates:
   name,version=c["name"],c["version"]
   folder=CACHE/"rust-notices"/(name+"-"+version)
@@ -114,7 +151,7 @@ def main():
  shutil.copyfile(src,source_folder/src.name)
  # Public scope and notices; conservative Rust lock inventory includes
  # build/dev/other-platform entries and does not assert all are linked.
- intro="""BLAZAR Portable R4 — THIRD PARTY NOTICES
+ intro="""BLAZAR Portable R5 — THIRD PARTY NOTICES
 BLAZAR-authored code: PolyForm Noncommercial License 1.0.0 (LICENSE, NOTICE).
 Third-party components retain their own licenses. The BLAZAR license
 does not restrict rights granted by those licenses.
@@ -137,6 +174,6 @@ https://github.com/certifi/python-certifi
 License inventory: THIRD_PARTY_COMPONENTS.json.
 """
  (BUNDLE/"THIRD_PARTY_NOTICES.txt").write_text(intro+"".join(sections),encoding="utf-8",newline="\n")
- (BUNDLE/"THIRD_PARTY_COMPONENTS.json").write_text(json.dumps({"scope":"Windows x64 R4; conservative build and Cargo.lock notice inventory","cpython_original_binary_hashes":orig,"certifi_source":{"file":src.name,"sha256":sha(src.read_bytes())},"components":inventory},indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+ (BUNDLE/"THIRD_PARTY_COMPONENTS.json").write_text(json.dumps({"scope":"Windows x64 R5; conservative build and Cargo.lock notice inventory","cpython_original_binary_hashes":orig,"certifi_source":{"file":src.name,"sha256":sha(src.read_bytes())},"components":inventory},indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
  print("PUBLIC_NOTICE_COLLECTION_PASS",len(inventory),"sections",len(sections),"bytes",(BUNDLE/"THIRD_PARTY_NOTICES.txt").stat().st_size)
 if __name__=="__main__":main()

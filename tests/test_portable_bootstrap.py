@@ -41,7 +41,7 @@ class BootstrapTests(unittest.TestCase):
         self.root = Path(self.tmp.name) / "portable-checkout"
         (self.root / "portable").mkdir(parents=True)
         (self.root / "portable" / "__init__.py").write_text("", encoding="utf-8")
-        (self.root / "requirements-portable.txt").write_text("# alpha lock\nmcp==1.30.0\nPillow==13.0.0; sys_platform == 'win32'\n", encoding="utf-8")
+        (self.root / "requirements-portable.txt").write_text("# alpha lock\nmcp==1.30.0\nPillow==13.0.0; sys_platform == 'win32'\npywinpty==3.1.2; sys_platform == 'win32'\n", encoding="utf-8")
         self.runner = FakeRunner()
         self.manager = BootstrapManager(self.root, runner=self.runner)
 
@@ -116,7 +116,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(self.manager.status().state, "BROKEN")
         with self.assertRaises(BootstrapError):
             self.manager.preview("REPAIR")
-        (self.root / "requirements-portable.txt").write_text("# alpha lock\nmcp==1.30.0\nPillow==13.0.0; sys_platform == 'win32'\n", encoding="utf-8")
+        (self.root / "requirements-portable.txt").write_text("# alpha lock\nmcp==1.30.0\nPillow==13.0.0; sys_platform == 'win32'\npywinpty==3.1.2; sys_platform == 'win32'\n", encoding="utf-8")
         (self.root / ".blazar-portable-install.lock").write_text("busy", encoding="utf-8")
         with self.assertRaises(BootstrapError):
             self.manager.install_or_repair("REPAIR", "REPAIR")
@@ -129,6 +129,7 @@ class BootstrapTests(unittest.TestCase):
         for changed in (
                 manifest + b"unreviewed-package==1.0\n",
                 manifest.replace(b"Pillow==13.0.0", b"Pillow==13.0.1"),
+                manifest.replace(b"pywinpty==3.1.2", b"pywinpty==3.1.3"),
                 manifest.replace(b"; sys_platform == 'win32'", b"")):
             with self.subTest(changed=changed):
                 self.manager.requirements.write_bytes(changed)

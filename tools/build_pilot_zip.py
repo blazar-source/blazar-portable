@@ -186,7 +186,7 @@ def main():
                 raise ValueError(f"Unexpected private/config-like path: {rel}")
         entries[rel] = p
 
-    guides = GUIDES + (("docs/RELEASE_R3.md", "docs/RELEASE_R4.md", "docs/COMPUTER_USE_R4.md", "docs/PORTABLE_INSTALLER.md", "docs/BUILD_FROM_SOURCE.md", "docs/THIRD_PARTY_NOTICES.md") if args.public_windows else ())
+    guides = GUIDES + (("docs/RELEASE_R3.md", "docs/RELEASE_R4.md", "docs/COMPUTER_USE_R4.md", "docs/SHARED_TERMINAL_R5.md", "docs/RELEASE_R5.md", "docs/PORTABLE_INSTALLER.md", "docs/BUILD_FROM_SOURCE.md", "docs/THIRD_PARTY_NOTICES.md") if args.public_windows else ())
     for rel in guides:
         p = ROOT / rel
         assert p.is_file() and not p.is_symlink()
